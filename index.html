@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cesty Kosmem | Komunitní edice Saturn #01</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#040711',
+                            900: '#090F21',
+                            800: '#121B36',
+                            700: '#1D2B53',
+                        },
+                        saturn: {
+                            gold: '#F5B841',
+                            amber: '#E88D2A',
+                            ring: '#FDE09B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #040711;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+                radial-gradient(rgba(245, 184, 65, 0.14), rgba(255,255,255,.05) 2px, transparent 6px),
+                radial-gradient(ellipse at top, #121B36 0%, #040711 70%);
+            background-size: 550px 550px, 350px 350px, 250px 250px, 100% 100%;
+            background-position: 0 0, 40px 60px, 130px 270px, 0 0;
+            color: #F8FAFC;
+        }
+        .glass-card {
+            background: rgba(18, 27, 54, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card-gold {
+            background: linear-gradient(145deg, rgba(28, 36, 66, 0.85), rgba(13, 19, 38, 0.92));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 184, 65, 0.45);
+            box-shadow: 0 0 35px rgba(245, 184, 65, 0.12);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.35s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 360px;
+            padding-top: 0.75rem;
+            padding-bottom: 0.25rem;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-saturn-gold selection:text-space-950">
+
+    <!-- Skrytý rohový přístup do administrace (5 kliknutí úplně v pravém horním rohu, nad všemi prvky) -->
+    <div id="secretAdminCorner" onclick="handleSecretCornerClick()" style="z-index: 9999;" class="fixed top-0 right-0 w-14 h-14 cursor-default select-none" aria-hidden="true"></div>
+
+    <!-- Navigace -->
+    <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-saturn-gold to-saturn-amber flex items-center justify-center text-space-950 font-bold shadow-md group-hover:scale-105 transition">
+                    🪐
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-tight text-white">Cesty Kosmem</span>
+                    <span class="hidden sm:inline-block ml-2 text-xs font-mono px-2 py-0.5 rounded-full bg-saturn-gold/15 text-saturn-gold border border-saturn-gold/30">EDICE #01</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-5 text-sm text-slate-300">
+                <a href="#sin-slavy" class="hover:text-saturn-gold transition">Výherce & Sloty</a>
+                <a href="#pravitko-nahled" class="hover:text-saturn-gold transition">3D Pravítko & Záložka</a>
+                <a href="#hlasovani" class="hover:text-saturn-gold transition">Hlasování</a>
+                <a href="#rozpad-ceny" class="hover:text-saturn-gold transition">Rozpad ceny</a>
+                <a href="#rodice" class="hover:text-saturn-gold transition">Pro rodiče</a>
+                <a href="#sledovani" class="hover:text-saturn-gold transition">Sledování zásilky</a>
+            </nav>
+            <a href="#rezervace" class="bg-saturn-gold hover:bg-amber-400 text-space-950 font-semibold text-sm px-4 py-2 rounded-xl transition shadow-lg shadow-saturn-gold/20 mr-6 sm:mr-0">
+                Rezervovat slot
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pb-24">
+
+        <!-- HERO SEKCE (Bez vizualizace klíčenky) -->
+        <section class="pt-12 pb-14 md:pt-16 md:pb-18 text-center max-w-3xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                Milník 100 odběratelů splněn • Limitovaná komunitní edice
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-white">
+                Kousek vesmíru na tvé klíče: <span class="text-transparent bg-clip-text bg-gradient-to-r from-saturn-ring via-saturn-gold to-saturn-amber">Saturn #01</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                Díky všem divákům kanálu <strong>Cesty Kosmem</strong> vznikl první 3D tištěný sběratelský přívěsek. Výherce soutěže ho má zdarma a pro dalších <strong>5 nejrychlejších fanoušků</strong> jsem připravil komunitní sérii jen za cenu poštovného a filamentu (<strong>45 Kč</strong>), s možností přidat i <strong>15cm 3D pravítko (+15 Kč)</strong> nebo <strong>vesmírnou záložku (+5 Kč)</strong>.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                <a href="#rezervace" class="bg-saturn-gold hover:bg-amber-400 text-space-950 font-bold px-6 py-3.5 rounded-xl text-center transition shadow-lg shadow-saturn-gold/25">
+                    Chci jeden z 5 kusů (45 Kč)
+                </a>
+                <a href="#sledovani" class="glass-card hover:bg-white/10 text-white font-semibold px-6 py-3.5 rounded-xl text-center transition">
+                    📦 Sledovat moji zásilku
+                </a>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs text-slate-400">
+                <span class="flex items-center gap-1.5">✅ Osobní kontrola každého tisku</span>
+                <span class="flex items-center gap-1.5">✅ Očíslovaná sběratelská kartička</span>
+                <span class="flex items-center gap-1.5">✅ Bezpečná domluva přes rodiče</span>
+            </div>
+        </section>
+
+        <!-- SÍŇ SLÁVY & STAVOVÝ TRACKER SLOTŮ -->
+        <section id="sin-slavy" class="py-10 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">🏆 Síň slávy & stav komunitních slotů</h2>
+                    <p class="text-slate-400 text-sm mt-1">Všechny zásilky jsou přísně limitované. Pro ochranu soukromí vidí detailní stav zásilky jen její majitel po zadání tracking kódu níže.</p>
+                </div>
+                <span id="slotsCounterBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold self-start sm:self-auto">
+                    Načítám stav...
+                </span>
+            </div>
+
+            <!-- Karta hlavního výherce soutěže (1/1) -->
+            <div class="glass-card-gold rounded-2xl p-6 relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-saturn-gold to-amber-600 flex items-center justify-center text-2xl shadow-lg shrink-0">
+                            👑
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded bg-saturn-gold text-space-950 font-bold">Vítězný kus 1/1</span>
+                                <span id="winnerStatusPill" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                    Rezervováno
+                                </span>
+                            </div>
+                            <h3 id="winnerNameDisplay" class="font-display text-xl font-bold text-white mt-1">Výherce soutěže ke 100 odběratelům</h3>
+                            <p id="winnerNoteDisplay" class="text-sm text-slate-300">Kompletní balíček zdarma jako poděkování za podporu kanálu Cesty Kosmem.</p>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right w-full sm:w-auto border-t sm:border-t-0 border-white/10 pt-3 sm:pt-0">
+                        <div class="text-xs text-slate-400">Cena pro výherce</div>
+                        <div class="font-display text-xl font-bold text-saturn-gold">0 Kč (Dárek)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 komunitních slotů -->
+            <div id="slotsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        </section>
+
+        <!-- INTERAKTIVNÍ NÁHLED 15CM PRAVÍTKA + ZÁLOŽKY -->
+        <section id="pravitko-nahled" class="py-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-saturn-gold/25 relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-saturn-gold">Nové 3D doplňky z tiskárny • Ve stejné obálce</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">📏 15cm 3D pravítko (+15 Kč) & 🔖 Vesmírná záložka (+5 Kč)</h2>
+                        <p class="text-slate-300 text-sm mt-1">Vyzkoušej si živý náhled gravírování svého jména na dvoubarevné pravítko s planetárním měřítkem nebo přidej pružnou záložku do knihy.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setRulerTheme('navy')" id="themeNavyBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-saturn-gold text-space-950 transition">Tmavě modrá + Zlatá</button>
+                        <button type="button" onclick="setRulerTheme('black')" id="themeBlackBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Černá + Bílá</button>
+                        <button type="button" onclick="setRulerTheme('purple')" id="themePurpleBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition">Vesmírná fialová + Zlatá</button>
+                    </div>
+                </div>
+
+                <!-- Vektorové SVG 15cm pravítko -->
+                <div class="bg-space-950/80 border border-white/10 rounded-2xl p-4 sm:p-6 overflow-x-auto">
+                    <svg id="rulerPreviewSvg" viewBox="0 0 860 165" class="w-full min-w-[680px] h-auto drop-shadow-2xl" aria-label="Interaktivní náhled 15cm 3D pravítka Cesty Kosmem">
+                        <rect id="rulerBodyRect" x="8" y="8" width="844" height="149" rx="16" fill="#182038" stroke="#F5B841" stroke-width="2.5" />
+                        <circle cx="38" cy="82.5" r="11" fill="#040711" stroke="#F5B841" stroke-width="2" />
+                        <g id="rulerTicksGroup"></g>
+                        <g transform="translate(275, 83)">
+                            <circle id="rulerSaturnBody" cx="0" cy="0" r="14" fill="#FFD166" />
+                            <ellipse id="rulerSaturnRing" cx="0" cy="0" rx="30" ry="8" transform="rotate(-20)" fill="none" stroke="#FFD166" stroke-width="3.5" />
+                        </g>
+                        <text id="rulerLogoText" x="318" y="89" fill="#FFD166" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="bold" letter-spacing="1.2">CESTY KOSMEM</text>
+                        <text id="rulerOwnerNameText" x="505" y="89" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="bold"></text>
+                    </svg>
+                </div>
+
+                <div class="mt-4 grid md:grid-cols-12 gap-4 items-center">
+                    <div class="md:col-span-5">
+                        <label for="rulerPreviewNameInput" class="block text-xs text-slate-400 mb-1">Vyzkoušej si gravírování svého jména / přezdívky:</label>
+                        <input type="text" id="rulerPreviewNameInput" maxlength="16" oninput="syncRulerNameFromPreview(this.value)" placeholder="Např. Honza nebo @Astronom" class="w-full bg-space-950 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-saturn-gold">
+                    </div>
+                    <div class="md:col-span-4 text-xs text-slate-300 bg-white/5 border border-white/10 rounded-xl p-3">
+                        <span id="planetScaleInfo" class="text-saturn-gold font-semibold">💡 Klikni na zkratku planety na pravítku (Me, Ve, Ze, Ma, Ju, Sa)</span>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-2">
+                        <button type="button" onclick="selectRulerAddonFromPreview()" id="previewSelectRulerBtn" class="w-full bg-saturn-gold hover:bg-amber-400 text-space-950 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-md">
+                            + Přidat pravítko k Saturnu (+15 Kč)
+                        </button>
+                        <button type="button" onclick="selectBookmarkAddonFromPreview()" id="previewSelectBookmarkBtn" class="w-full bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 font-semibold text-xs px-4 py-2 rounded-xl transition">
+                            🔖 Přidat vesmírnou záložku (+5 Kč)
+                        </button>
+                        <button type="button" onclick="selectStandaloneRulerOrder()" class="w-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs px-4 py-2 rounded-xl transition">
+                            📏 Chci jen samotné pravítko (46 Kč)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ŽIVÉ HLASOVÁNÍ O DALŠÍ PLANETĚ (EDICE #02) -->
+        <section id="hlasovani" class="py-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-saturn-gold">Komunita rozhoduje</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">🗳️ Hlasuj o další planetu (#02)</h2>
+                        <p class="text-slate-400 text-sm mt-1">Až překonáme další milník kanálu Cesty Kosmem, vytisknu vítězný objekt ze sluneční soustavy.</p>
+                    </div>
+                    <div class="text-xs font-mono text-slate-400 bg-white/5 px-3 py-2 rounded-xl border border-white/10">
+                        Celkem hlasů: <strong id="totalVotesCount" class="text-white">0</strong>
+                    </div>
+                </div>
+
+                <div id="pollOptionsContainer" class="grid sm:grid-cols-2 gap-4"></div>
+                <p id="pollFeedback" class="text-xs text-emerald-400 mt-4 hidden"></p>
+            </div>
+        </section>
+
+        <!-- OVĚŘOVAČ SBĚRATELSKÉ KARTIČKY + DIGITÁLNÍ STAŽENÍ -->
+        <section id="overeni-karty" class="py-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-500/20">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-xs font-mono uppercase tracking-wider text-indigo-300">Autenticita sběratelské série</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">🪪 Ověřovač sběratelské kartičky</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Ke každému přívěsku patří podepsaná papírová kartička s unikátním sériovým kódem. Zadej kód z kartičky (např. <code class="font-mono text-saturn-gold bg-white/5 px-1.5 py-0.5 rounded">SAT-01-01/05</code> nebo <code class="font-mono text-saturn-gold bg-white/5 px-1.5 py-0.5 rounded">SAT-01-WIN</code>) a stáhni si i její digitální verzi v PNG.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                            <input type="text" id="serialInput" placeholder="Např. SAT-01-01/05" class="flex-1 bg-space-950/90 border border-white/15 rounded-xl px-4 py-3 font-mono text-sm uppercase text-white placeholder:text-slate-500 focus:outline-none focus:border-saturn-gold">
+                            <button onclick="verifyCardSerial()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-3 rounded-xl transition whitespace-nowrap">
+                                Ověřit kartu
+                            </button>
+                        </div>
+                        <div id="verifyMessage" class="text-sm hidden"></div>
+                    </div>
+
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div id="digitalCardVisual" class="w-full max-w-sm rounded-2xl p-5 bg-gradient-to-br from-[#162044] via-[#0B1126] to-[#1A1429] border-2 border-saturn-gold/50 shadow-2xl relative overflow-hidden">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="text-[10px] font-mono tracking-widest text-saturn-gold uppercase">Cesty Kosmem • Oficiální karta</div>
+                                    <div class="font-display text-xl font-bold text-white mt-0.5">SATURN #01</div>
+                                </div>
+                                <span id="cardVisualBadge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-saturn-gold/20 text-saturn-ring border border-saturn-gold/40 font-bold">
+                                    SAT-01-XX/05
+                                </span>
+                            </div>
+
+                            <div class="my-4 py-3 px-4 rounded-xl bg-black/30 border border-white/10 grid grid-cols-3 gap-2 text-center font-mono text-xs">
+                                <div>
+                                    <div class="text-slate-400 text-[10px]">PRŮMĚR</div>
+                                    <div class="text-white font-bold">116 460 km</div>
+                                </div>
+                                <div>
+                                    <div class="text-slate-400 text-[10px]">MĚSÍCE</div>
+                                    <div class="text-saturn-gold font-bold">146</div>
+                                </div>
+                                <div>
+                                    <div class="text-slate-400 text-[10px]">MATERIÁL</div>
+                                    <div class="text-white font-bold">3D PLA+</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs">
+                                <div>
+                                    <span class="text-slate-400">Majitel edice:</span>
+                                    <strong id="cardVisualOwner" class="text-white ml-1">Zadej kód karty</strong>
+                                </div>
+                                <span id="cardVisualStatus" class="text-emerald-400 font-mono text-[11px]">● OVĚŘENO</span>
+                            </div>
+                        </div>
+
+                        <button id="downloadCardPngBtn" onclick="downloadVerifiedCardPng()" class="hidden mt-4 inline-flex items-center gap-2 bg-saturn-gold/15 hover:bg-saturn-gold/25 text-saturn-ring border border-saturn-gold/40 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+                            ⬇️ Stáhnout digitální sběratelskou kartičku (PNG)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SROVNÁNÍ: VÝHERNÍ KUS VS. KOMUNITNÍ EDICE -->
+        <section class="py-10 space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Co přesně dostaneš v obálce?</h2>
+                <p class="text-slate-400 text-sm mt-2">Žádný e-shop ani marže. Platíš pouze skutečné náklady na poštovní známku České pošty, filament a tisk kartičky (a volitelně 15cm 3D pravítko nebo záložku).</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card-gold rounded-2xl p-6 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono uppercase px-2.5 py-1 rounded bg-saturn-gold/20 text-saturn-gold font-bold">Soutěžní kus (1/1)</span>
+                        <span class="font-display text-2xl font-bold text-saturn-gold">0 Kč</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Výherce slosování</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-200">
+                        <li>🪐 3D tištěný přívěsek Saturn s kovovým kroužkem</li>
+                        <li>🪪 Podepsaná sběratelská kartička s označením <strong>1/1</strong></li>
+                        <li>✉️ Poštovné po celé ČR zdarma</li>
+                        <li>🎬 Zmínka ve videu na kanálu Cesty Kosmem</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 space-y-4 border border-white/15">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono uppercase px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 font-bold">Komunitní série (5 ks)</span>
+                        <span class="font-display text-2xl font-bold text-white">45 Kč <span class="text-xs font-normal text-slate-400">/ +15 Kč pravítko / +5 Kč záložka</span></span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white">Pro 5 nejrychlejších fanoušků</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li>🪐 Stejný 3D tištěný přívěsek Saturn (#01/05 až #05/05)</li>
+                        <li>🪪 Sběratelská kartička se sériovým číslem edice</li>
+                        <li>📏 Volitelně 15cm 3D pravítko Cesty Kosmem (<strong>+15 Kč</strong>) nebo samostatně (<strong>46 Kč</strong>)</li>
+                        <li>🔖 Volitelně vesmírná záložka do knihy (<strong>+5 Kč</strong>)</li>
+                        <li>✉️ Obyčejné psaní v bezpečné obálce + vlastní sledovací kód</li>
+                    </ul>
+                    <div class="pt-1">
+                        <button type="button" onclick="selectStandaloneRulerOrder()" class="w-full bg-white/10 hover:bg-white/15 border border-white/15 text-saturn-ring text-xs font-semibold py-2.5 px-4 rounded-xl transition">
+                            📏 Chci jen samotné 15cm 3D pravítko bez přívěsku (46 Kč)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIZUÁLNÍ ROZPAD CENY -->
+        <section id="rozpad-ceny" class="py-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">100% transparentnost pro rodiče</span>
+                        <h3 id="priceBreakdownTitle" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">📊 Kam jde každá koruna ze 45 Kč?</h3>
+                    </div>
+                    <span class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 self-start sm:self-auto">
+                        Zisk tvůrce: 0 Kč (0 %)
+                    </span>
+                </div>
+
+                <div class="w-full h-5 rounded-full overflow-hidden flex bg-space-950 border border-white/10 mb-5">
+                    <div id="barPostage" style="width: 68.9%;" class="bg-sky-500 h-full transition-all duration-300"></div>
+                    <div id="barPendant" style="width: 31.1%;" class="bg-saturn-gold h-full transition-all duration-300"></div>
+                    <div id="barRuler" style="width: 0%;" class="bg-indigo-400 h-full transition-all duration-300"></div>
+                    <div id="barBookmark" style="width: 0%;" class="bg-emerald-400 h-full transition-all duration-300"></div>
+                </div>
+
+                <div id="priceBreakdownCards" class="grid sm:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-space-950/70 border border-sky-500/25 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-sky-400 font-semibold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Poštovní známka</span>
+                            <span id="postagePctLabel" class="font-mono font-bold text-white">31 Kč (68,9 %)</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Standardní obyčejné psaní po ČR (tarif České pošty) + ochranná obálka.</p>
+                    </div>
+                    <div id="pendantCostCard" class="bg-space-950/70 border border-saturn-gold/25 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-saturn-gold font-semibold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-saturn-gold"></span> 3D tisk & kartička</span>
+                            <span id="pendantPctLabel" class="font-mono font-bold text-white">14 Kč (31,1 %)</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Filament PLA+, kovový kroužek, elektřina tiskárny a tisk sběratelské kartičky.</p>
+                    </div>
+                    <div id="rulerCostCard" class="hidden bg-space-950/70 border border-indigo-400/35 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-indigo-300 font-semibold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> 15cm 3D pravítko</span>
+                            <span id="rulerPctLabel" class="font-mono font-bold text-white">+15 Kč (25,0 %)</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Dvoubarevný 3D tisk školního pravítka (15 cm + měřítko planet) z PLA+.</p>
+                    </div>
+                    <div id="bookmarkCostCard" class="hidden bg-space-950/70 border border-emerald-400/35 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-emerald-300 font-semibold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Vesmírná záložka</span>
+                            <span id="bookmarkPctLabel" class="font-mono font-bold text-white">+5 Kč (10,0 %)</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Tenká dvoubarevná 3D záložka do knihy nebo učebnice se Saturnem.</p>
+                    </div>
+                    <div id="profitCostCard" class="bg-space-950/70 border border-emerald-500/25 rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-emerald-400 font-semibold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Čistý zisk</span>
+                            <span class="font-mono font-bold text-white">0 Kč (0 %)</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Nejde o obchod ani výdělek, ale o komunitní poděkování sledujícím kanálu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REZERVAČNÍ FORMULÁŘ -->
+        <section id="rezervace" class="py-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-saturn-gold/25">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="text-xs font-mono uppercase tracking-wider text-saturn-gold">Krok 1 • Rezervace přes rodiče</span>
+                        <h2 id="formMainTitle" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Žádost o slot z komunitní série</h2>
+                        <p id="formSubtitle" class="text-slate-400 text-sm mt-2">
+                            Vyplň údaje společně s rodičem. Po odeslání ti obratem potvrdím volný slot, zašlu platební údaje (45 Kč) a přidělím vlastní tracking kód.
+                        </p>
+                    </div>
+
+                    <div id="soldOutBanner" class="hidden mb-6 p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-sm">
+                        <strong>Všech 5 slotů přívěsku Saturn #01 je momentálně obsazených!</strong> Můžeš se ale zapsat na čekací listinu nebo si hned objednat <strong>samostatné 15cm 3D pravítko (46 Kč)</strong> níže.
+                    </div>
+
+                    <form id="reservationForm" onsubmit="handleReservationSubmit(event)" class="space-y-4">
+                        <div class="bg-space-950/70 border border-white/10 rounded-2xl p-3.5">
+                            <span class="block text-xs font-medium text-slate-300 mb-2.5">Co chceš poslat v obálce?</span>
+                            <div class="grid sm:grid-cols-3 gap-2.5">
+                                <label id="modePendantLabel" class="cursor-pointer rounded-xl p-3 border border-saturn-gold bg-saturn-gold/10 transition flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-white">🪐 Přívěsek + karta</span>
+                                        <input type="radio" name="orderType" value="pendant" checked onchange="setOrderMode('pendant')" class="accent-saturn-gold">
+                                    </div>
+                                    <span class="font-mono text-xs text-saturn-gold font-bold mt-1.5">45 Kč</span>
+                                </label>
+                                <label id="modeBundleLabel" class="cursor-pointer rounded-xl p-3 border border-white/15 bg-space-950/60 hover:border-white/30 transition flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-white">🪐 + 📏 Saturn + pravítko</span>
+                                        <input type="radio" name="orderType" value="bundle" onchange="setOrderMode('bundle')" class="accent-saturn-gold">
+                                    </div>
+                                    <span class="font-mono text-xs text-indigo-300 font-bold mt-1.5">60 Kč (+15 Kč)</span>
+                                </label>
+                                <label id="modeRulerOnlyLabel" class="cursor-pointer rounded-xl p-3 border border-white/15 bg-space-950/60 hover:border-white/30 transition flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-white">📏 Jen pravítko</span>
+                                        <input type="radio" name="orderType" value="ruler_only" onchange="setOrderMode('ruler_only')" class="accent-saturn-gold">
+                                    </div>
+                                    <span class="font-mono text-xs text-emerald-300 font-bold mt-1.5">46 Kč (bez slotu)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Jméno nebo přezdívka diváka (na kartu / pravítko) *</label>
+                                <input type="text" id="fanNameInput" required oninput="syncPreviewName(this.value)" placeholder="Např. Honza nebo @Astronom" class="w-full bg-space-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-saturn-gold">
+                            </div>
+                            <div id="slotSelectWrapper">
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Preferovaný slot edice *</label>
+                                <select id="slotSelect" class="w-full bg-space-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-saturn-gold"></select>
+                            </div>
+                            <div id="rulerOnlyInfoWrapper" class="hidden">
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Dostupnost 15cm pravítka</label>
+                                <div class="w-full bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-4 py-3 text-xs text-emerald-300 font-medium">
+                                    ✅ Nevyžaduje slot přívěsku • Tisk na přání (46 Kč)
+                                </div>
+                            </div>
+                        </div>
+
+                        <label id="rulerCheckboxBox" class="flex items-start justify-between gap-3 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 cursor-pointer hover:bg-indigo-500/15 transition">
+                            <div class="flex items-start gap-3">
+                                <input type="checkbox" id="addRulerCheckbox" onchange="toggleRulerAddon()" class="mt-1 w-4 h-4 rounded border-white/20 text-saturn-gold focus:ring-saturn-gold">
+                                <div class="text-xs sm:text-sm">
+                                    <span class="font-semibold text-white">📏 Přidat 3D tištěné 15cm pravítko Cesty Kosmem (+15 Kč)</span>
+                                    <p class="text-slate-400 text-xs mt-0.5">Dvoubarevné pravítko 0–15 cm + měřítko planet sluneční soustavy, vytištěné na 3D tiskárně a přibalené do stejné obálky.</p>
+                                </div>
+                            </div>
+                            <span id="rulerAddonPriceTag" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 whitespace-nowrap">
+                                Celkem 45 Kč
+                            </span>
+                        </label>
+
+                        <label id="bookmarkCheckboxBox" class="flex items-start justify-between gap-3 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 cursor-pointer hover:bg-emerald-500/15 transition">
+                            <div class="flex items-start gap-3">
+                                <input type="checkbox" id="addBookmarkCheckbox" onchange="toggleBookmarkAddon()" class="mt-1 w-4 h-4 rounded border-white/20 text-saturn-gold focus:ring-saturn-gold">
+                                <div class="text-xs sm:text-sm">
+                                    <span class="font-semibold text-white">🔖 Přidat 3D vesmírnou záložku do knihy (+5 Kč)</span>
+                                    <p class="text-slate-400 text-xs mt-0.5">Tenká (1,2 mm) pružná záložka s klipem na stránku a reliéfem Saturnu Cesty Kosmem do učebnice nebo knížky.</p>
+                                </div>
+                            </div>
+                            <span id="bookmarkAddonPriceTag" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 whitespace-nowrap">
+                                +5 Kč
+                            </span>
+                        </label>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Kontaktní e-mail rodiče (pro zaslání tracking čísla a domluvu) *</label>
+                            <input type="email" id="parentEmailInput" required placeholder="rodic@email.cz" class="w-full bg-space-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-saturn-gold">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Doručovací adresa v ČR (jméno příjemce, ulice, PSČ, město) *</label>
+                            <textarea id="addressInput" required rows="2" placeholder="Jana Nováková, Vesmírná 12, 110 00 Praha 1" class="w-full bg-space-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-saturn-gold"></textarea>
+                        </div>
+
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                            <input type="checkbox" id="parentConsentCheckbox" required class="mt-1 w-4 h-4 rounded border-white/20 text-saturn-gold focus:ring-saturn-gold">
+                            <span class="text-xs text-slate-300 leading-relaxed">
+                                Potvrzuji, že objednávku vyplňuji se souhlasem rodiče / zákonného zástupce a souhlasím s úhradou nákladů (<strong id="consentPriceText" class="text-white">45 Kč</strong>) za poštovné a 3D tisk po potvrzení slotu.
+                            </span>
+                        </label>
+
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" id="submitReservationBtn" class="flex-1 bg-saturn-gold hover:bg-amber-400 text-space-950 font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-saturn-gold/20">
+                                Vygenerovat objednávku (45 Kč)
+                            </button>
+                            <button type="button" onclick="copyOrderTextToClipboard()" class="glass-card hover:bg-white/10 text-white font-semibold py-3.5 px-5 rounded-xl transition text-sm">
+                                📋 Zkopírovat text pro e-mail
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="orderResultBox" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-emerald-300 font-bold text-sm">✅ Žádost je připravena k odeslání</span>
+                            <span id="generatedRefCode" class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-200">REQ-XXXX</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Níže je připravený e-mail se všemi údaji. Klikni na tlačítko pro otevření e-mailu nebo text zkopíruj a pošli. Jakmile žádost zkontroluji, pošlu rodiči potvrzení a přidělím ti soukromé sledovací číslo zásilky.
+                        </p>
+                        <pre id="generatedEmailPreview" class="bg-space-950/90 p-3.5 rounded-xl text-xs font-mono text-slate-200 overflow-x-auto whitespace-pre-wrap border border-white/10"></pre>
+                        <div class="flex flex-wrap gap-3">
+                            <a id="mailtoLinkBtn" href="#" class="bg-emerald-500 hover:bg-emerald-400 text-space-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                                ✉️ Otevřít v e-mailovém klientovi
+                            </a>
+                            <button type="button" onclick="copyOrderTextToClipboard()" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition">
+                                📋 Zkopírovat do schránky
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ PRO RODIČE -->
+        <section id="rodice" class="py-10 space-y-6">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-saturn-gold">Bezpečnost a transparentnost</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">❓ Časté dotazy (FAQ) pro rodiče</h2>
+            </div>
+            <div id="faqAccordionContainer" class="space-y-3"></div>
+        </section>
+
+        <!-- SLEDOVÁNÍ ZÁSILKY -->
+        <section id="sledovani" class="py-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-saturn-gold/25">
+                <div class="max-w-2xl mx-auto text-center space-y-3 mb-6">
+                    <span class="text-xs font-mono uppercase tracking-wider text-saturn-gold">Privátní stav zásilky</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">📦 Sledování přípravy a odeslání zásilky</h2>
+                    <p class="text-slate-400 text-sm">
+                        Podrobnosti o tisku, balení a odeslání zásilky nejsou veřejné. Zadej individuální sledovací kód, který ti přišel e-mailem po potvrzení rezervace (např. <code class="font-mono text-saturn-gold">CK-SAT-101</code>).
+                    </p>
+                </div>
+
+                <div class="max-w-lg mx-auto flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="trackingSearchInput" placeholder="Zadej svůj kód (např. CK-SAT-101)" class="flex-1 bg-space-950/90 border border-white/15 rounded-xl px-4 py-3 font-mono text-sm uppercase text-white placeholder:text-slate-500 focus:outline-none focus:border-saturn-gold">
+                    <button onclick="searchTrackingNumber()" class="bg-saturn-gold hover:bg-amber-400 text-space-950 font-bold px-6 py-3 rounded-xl transition whitespace-nowrap">
+                        Vyhledat zásilku
+                    </button>
+                </div>
+
+                <div id="trackingErrorBox" class="hidden max-w-lg mx-auto mt-4 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-200 text-xs text-center">
+                    Zadaný sledovací kód nebyl nalezen. Zkontroluj prosím překlepy nebo počkej na potvrzovací e-mail.
+                </div>
+
+                <div id="trackingResultCard" class="hidden max-w-2xl mx-auto mt-8 p-6 rounded-2xl bg-space-950/90 border border-saturn-gold/40 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                        <div>
+                            <div class="text-xs text-slate-400">Sledovací kód zásilky</div>
+                            <div id="trkCodeDisplay" class="font-mono text-lg font-bold text-saturn-gold">CK-SAT-000</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400">Přiřazený slot & příjemce</div>
+                            <div id="trkOwnerDisplay" class="font-semibold text-white text-sm">Slot #1/5 • Jméno</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                        <div id="step1Box" class="p-3 rounded-xl border text-center transition">
+                            <div class="text-lg mb-1">1️⃣</div>
+                            <div class="text-xs font-bold">Rezervováno</div>
+                            <div class="text-[10px] opacity-75 mt-0.5">Slot potvrzen</div>
+                        </div>
+                        <div id="step2Box" class="p-3 rounded-xl border text-center transition">
+                            <div class="text-lg mb-1">🖨️</div>
+                            <div class="text-xs font-bold">3D Tisk</div>
+                            <div class="text-[10px] opacity-75 mt-0.5">Tisk & kontrola</div>
+                        </div>
+                        <div id="step3Box" class="p-3 rounded-xl border text-center transition">
+                            <div class="text-lg mb-1">✉️</div>
+                            <div class="text-xs font-bold">Zabaleno</div>
+                            <div class="text-[10px] opacity-75 mt-0.5">V obálce s kartou</div>
+                        </div>
+                        <div id="step4Box" class="p-3 rounded-xl border text-center transition">
+                            <div class="text-lg mb-1">📮</div>
+                            <div class="text-xs font-bold">Odesláno</div>
+                            <div class="text-[10px] opacity-75 mt-0.5">Na cestě poštou</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 rounded-xl p-3.5 text-xs text-slate-300 flex items-center justify-between">
+                        <span>Aktuální zpráva od tvůrce:</span>
+                        <strong id="trkNoteDisplay" class="text-white">Přívěsek se právě připravuje.</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-400 space-y-2">
+        <div class="font-display font-bold text-slate-200 text-sm">🪐 Cesty Kosmem • Komunitní edice Saturn #01</div>
+        <p>Vytvořeno s nadšením pro astronomii, vesmír a 3D tisk. Děkuji za podporu kanálu!</p>
+    </footer>
+
+    <!-- MODÁLNÍ OKNO PRO PŘIHLÁŠENÍ DO ADMINISTRACE -->
+    <div id="adminLoginModal" style="z-index: 9999;" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card-gold rounded-2xl max-w-sm w-full p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-white">🔐 Vstup pro správce kanálu</h3>
+                <button type="button" onclick="closeAdminModals()" class="text-slate-400 hover:text-white text-lg">✕</button>
+            </div>
+            <p class="text-xs text-slate-300">Zadej heslo správce pro otevření správy slotů, tracking čísel, tisku kartiček a FAQ.</p>
+            <input type="password" id="adminPasswordInput" onkeydown="if(event.key==='Enter') verifyAdminPassword()" placeholder="Heslo správce..." class="w-full bg-space-950 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-saturn-gold">
+            <p id="adminLoginError" class="text-xs text-rose-400 hidden">Nesprávné heslo.</p>
+            <button type="button" onclick="verifyAdminPassword()" class="w-full bg-saturn-gold hover:bg-amber-400 text-space-950 font-bold py-2.5 rounded-xl text-sm transition">
+                Odemknout administraci
+            </button>
+        </div>
+    </div>
+
+    <!-- SKRYTÝ ADMIN PANEL -->
+    <div id="adminDashboardModal" style="z-index: 9999;" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-5xl mx-auto glass-card rounded-3xl border border-saturn-gold/40 p-6 sm:p-8 my-6 space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                <div>
+                    <span class="text-xs font-mono text-saturn-gold uppercase">Administrace Cesty Kosmem</span>
+                    <h2 class="font-display text-2xl font-bold text-white">Správa edice Saturn #01, obálek, karet a FAQ</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="resetAllToDefaults()" class="text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/30 px-3 py-2 rounded-xl transition">
+                        Obnovit výchozí data
+                    </button>
+                    <button type="button" onclick="closeAdminModals()" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2 rounded-xl transition">
+                        Zavřít panel ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1. Správa hlavního výherce 1/1 -->
+            <div class="space-y-3">
+                <h3 class="font-display text-lg font-bold text-saturn-gold">👑 Hlavní výherce soutěže (1/1)</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-space-950/70 p-4 rounded-2xl border border-white/10">
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Veřejný stav</label>
+                        <select id="adminWinnerStatus" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                            <option value="reserved">Rezervováno</option>
+                            <option value="free">Volné</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Jméno / přezdívka</label>
+                        <input type="text" id="adminWinnerName" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Soukromý tracking kód</label>
+                        <input type="text" id="adminWinnerTracking" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 font-mono text-xs text-saturn-gold uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Fáze zásilky (1–4)</label>
+                        <select id="adminWinnerStage" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                            <option value="1">1 - Rezervováno</option>
+                            <option value="2">2 - 3D Tisk</option>
+                            <option value="3">3 - Zabaleno</option>
+                            <option value="4">4 - Odesláno</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Sériové číslo karty</label>
+                        <input type="text" id="adminWinnerSerial" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 font-mono text-xs text-white uppercase">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-5 grid sm:grid-cols-12 gap-3 pt-1 items-center">
+                        <div class="sm:col-span-4">
+                            <label class="block text-[11px] text-slate-400 mb-1">Adresa příjemce (pro tisk na obálku)</label>
+                            <input type="text" id="adminWinnerAddress" placeholder="Jméno, Ulice 12, 110 00 Město" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[11px] text-slate-400 mb-1">Soukromá zpráva v trackingu</label>
+                            <input type="text" id="adminWinnerTrkNote" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                        </div>
+                        <div class="sm:col-span-4 flex flex-wrap items-center gap-3 pt-3 sm:pt-4">
+                            <label class="flex items-center gap-1.5 text-xs text-indigo-200 cursor-pointer">
+                                <input type="checkbox" id="adminWinnerHasRuler" class="w-4 h-4 rounded border-white/20 text-saturn-gold">
+                                <span>📏 + Pravítko</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 text-xs text-emerald-200 cursor-pointer">
+                                <input type="checkbox" id="adminWinnerHasBookmark" class="w-4 h-4 rounded border-white/20 text-saturn-gold">
+                                <span>🔖 + Záložka</span>
+                            </label>
+                            <button type="button" onclick="printWinnerEnvelope()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+                                ✉️ Obálka
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Správa 5 komunitních slotů -->
+            <div class="space-y-3">
+                <h3 class="font-display text-lg font-bold text-white">🪐 Komunitní sloty (#1/5 až #5/5) + Adresy + Doplňky</h3>
+                <p class="text-xs text-slate-400">Veřejně se na webu zobrazuje pouze stav <em>Volné</em> nebo <em>Rezervováno</em>. Jméno, adresa, pravítko (+15 Kč), záložka (+5 Kč), fáze tisku a poznámka jsou viditelné jen po zadání tracking kódu nebo v administraci.</p>
+                <div id="adminSlotsList" class="space-y-3"></div>
+            </div>
+
+            <!-- 3. Správa samostatných objednávek 15cm pravítka (46 Kč) -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-emerald-300">📏 Samostatné objednávky 15cm 3D pravítka (46 Kč / 51 Kč se záložkou)</h3>
+                        <p class="text-xs text-slate-400">Evidence zájemců, kteří si objednali samotné pravítko (a případně záložku) mimo 5 slotů přívěsku Saturn.</p>
+                    </div>
+                    <button type="button" onclick="addStandaloneRulerOrderRow()" class="bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                        + Přidat objednávku pravítka
+                    </button>
+                </div>
+                <div id="adminRulerOrdersList" class="space-y-2.5"></div>
+            </div>
+
+            <!-- 4. Tiskový generátor -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-indigo-300">🖨️ Tiskový generátor: Sběratelská kartička & Pozadí / vložka do obálky</h3>
+                        <p class="text-xs text-slate-400">Vygeneruje tiskový arch A4 s přední a zadní stranou sběratelské kartičky (A6) a oboustranným pozadím / průvodní vložkou do obálky DL/C6.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <select id="printPresetSelect" onchange="fillPrintGeneratorFromPreset()" class="bg-space-900 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white">
+                            <option value="custom">Vlastní zadání / náhled</option>
+                            <option value="winner">Načíst z: Výherce 1/1</option>
+                            <option value="slot-1">Načíst z: Slot #1/5</option>
+                            <option value="slot-2">Načíst z: Slot #2/5</option>
+                            <option value="slot-3">Načíst z: Slot #3/5</option>
+                            <option value="slot-4">Načíst z: Slot #4/5</option>
+                            <option value="slot-5">Načíst z: Slot #5/5</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-space-950/70 p-4 rounded-2xl border border-indigo-500/25 space-y-4">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Sériové číslo na kartě</label>
+                            <input type="text" id="printSerialInput" value="SAT-01-01/05" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 font-mono text-xs text-saturn-gold uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Jméno / přezdívka majitele</label>
+                            <input type="text" id="printOwnerInput" value="Fanoušek Cesty Kosmem" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Tracking kód na vložku</label>
+                            <input type="text" id="printTrackingInput" value="CK-SAT-101" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 font-mono text-xs text-white uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Adresa příjemce na obálku</label>
+                            <input type="text" id="printAddressInput" placeholder="Jméno, Ulice 12, 110 00 Město" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-2 text-xs text-white">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <button type="button" onclick="openPrintSheet('card')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition">
+                            🪪 Vytisknout sběratelskou kartičku (Přední + Zadní strana)
+                        </button>
+                        <button type="button" onclick="openPrintSheet('envelope')" class="bg-saturn-gold hover:bg-amber-400 text-space-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                            ✉️ Vytisknout pozadí & vložku do obálky (DL / C6)
+                        </button>
+                        <button type="button" onclick="openPrintSheet('both')" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition">
+                            🖨️ Vytisknout komplet (Kartička + Vložka do obálky na A4)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Správa FAQ pro rodiče -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-lg font-bold text-white">❓ Správa FAQ otázek pro rodiče</h3>
+                    <button type="button" onclick="addNewFaqItem()" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1.5 rounded-lg transition">
+                        + Přidat otázku
+                    </button>
+                </div>
+                <div id="adminFaqList" class="space-y-3"></div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
+                <button type="button" onclick="saveAdminChanges()" class="bg-emerald-500 hover:bg-emerald-400 text-space-950 font-bold px-6 py-3 rounded-xl text-sm transition shadow-lg">
+                    💾 Uložit všechny změny na web
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_SALT = "CK_SATURN_2026_";
+        const ADMIN_HASH = "a12a87eb1118c06f4e456e35a1232df94d6658c6c8429004e8e383610bb4e714";
+
+        const STORAGE_KEY = "cesty_kosmem_saturn_edice_01_v6";
+
+        const DEFAULT_DATA = {
+            winner: {
+                status: "reserved",
+                name: "Výherce soutěže ke 100 odběratelům",
+                note: "Kompletní balíček zdarma jako poděkování za podporu kanálu Cesty Kosmem.",
+                trackingCode: "CK-SAT-WIN1",
+                stage: 2,
+                serial: "SAT-01-WIN",
+                address: "",
+                hasRuler: false,
+                hasBookmark: false,
+                trkNote: "Výherní kus 1/1 se právě tiskne a kontroluje."
+            },
+            slots: [
+                { id: 1, label: "#1/5", status: "free", owner: "", address: "", hasRuler: false, hasBookmark: false, trackingCode: "CK-SAT-101", stage: 1, serial: "SAT-01-01/05", trkNote: "Slot potvrzen, čeká na tisk." },
+                { id: 2, label: "#2/5", status: "free", owner: "", address: "", hasRuler: false, hasBookmark: false, trackingCode: "CK-SAT-102", stage: 1, serial: "SAT-01-02/05", trkNote: "Slot potvrzen, čeká na tisk." },
+                { id: 3, label: "#3/5", status: "free", owner: "", address: "", hasRuler: false, hasBookmark: false, trackingCode: "CK-SAT-103", stage: 1, serial: "SAT-01-03/05", trkNote: "Slot potvrzen, čeká na tisk." },
+                { id: 4, label: "#4/5", status: "free", owner: "", address: "", hasRuler: false, hasBookmark: false, trackingCode: "CK-SAT-104", stage: 1, serial: "SAT-01-04/05", trkNote: "Slot potvrzen, čeká na tisk." },
+                { id: 5, label: "#5/5", status: "free", owner: "", address: "", hasRuler: false, hasBookmark: false, trackingCode: "CK-SAT-105", stage: 1, serial: "SAT-01-05/05", trkNote: "Slot potvrzen, čeká na tisk." }
+            ],
+            rulerOrders: [],
+            poll: {
+                options: [
+                    { id: "mars", name: "Mars (Rudá planeta)", emoji: "🔴", votes: 0 },
+                    { id: "jupiter", name: "Jupiter (Velká rudá skvrna)", emoji: "🟠", votes: 0 },
+                    { id: "zeme", name: "Země & Měsíc", emoji: "🌍", votes: 0 },
+                    { id: "neptun", name: "Neptun (Ledový obr)", emoji: "🔵", votes: 0 }
+                ],
+                userVotedId: null
+            },
+            faqs: [
+                {
+                    q: "Proč přívěsek stojí 45 Kč (případně 60 Kč s pravítkem nebo 50 Kč se záložkou) a nejde o e-shop?",
+                    a: "Jde o jednorázovou komunitní akci pro fanoušky mého YouTube kanálu Cesty Kosmem. Částka 45 Kč pokrývá pouze reálné náklady na obyčejnou poštovní známku České pošty (31 Kč), obálku, tisk sběratelské kartičky a spotřebovaný filament PLA+ (14 Kč). Příplatek +15 Kč pokrývá materiál na 15cm 3D pravítko a +5 Kč materiál na vesmírnou záložku. Nemám z toho žádný zisk."
+                },
+                {
+                    q: "Jak probíhá platba a ochrana osobních údajů?",
+                    a: "Objednávku vždy odesílá rodič nebo zákonný zástupce. Adresa slouží výhradně k nadepsání obálky a po odeslání zásilky se nikde nezveřejňuje. Na webu jsou veřejně vidět pouze stavy slotů (Volné / Rezervováno)."
+                },
+                {
+                    q: "Z jakého materiálu je přívěsek, pravítko a záložka vyrobeny?",
+                    a: "Všechny 3D díly tisknu ze zdravotně nezávadného bioplastu PLA+ (vyráběného z kukuřičného škrobu). Přívěsek má pevné očko s kovovým kroužkem na klíče nebo batoh."
+                },
+                {
+                    q: "Jak zjistíme, kdy zásilka odejde poštou?",
+                    a: "Po potvrzení rezervace pošlu rodiči na e-mail unikátní sledovací kód (např. CK-SAT-101). Po jeho zadání do vyhledávače na této stránce uvidíte přesný stav od 3D tisku až po vhození obálky do schránky."
+                }
+            ]
+        };
+
+        let appData = loadAppData();
+        let verifiedCardRecord = null;
+        let secretClicks = 0;
+        let secretClickTimer = null;
+        let currentOrderMode = "pendant";
+
+        function loadAppData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                const parsed = JSON.parse(raw);
+                if (!parsed.faqs) parsed.faqs = DEFAULT_DATA.faqs;
+                if (!parsed.rulerOrders) parsed.rulerOrders = [];
+                if (typeof parsed.winner.hasRuler === "undefined") parsed.winner.hasRuler = false;
+                if (typeof parsed.winner.hasBookmark === "undefined") parsed.winner.hasBookmark = false;
+                parsed.slots = parsed.slots.map(s => ({
+                    address: "",
+                    hasRuler: false,
+                    hasBookmark: false,
+                    ...s
+                }));
+                parsed.rulerOrders = parsed.rulerOrders.map(r => ({
+                    hasBookmark: false,
+                    ...r
+                }));
+                return parsed;
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+        }
+
+        function saveAppData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        }
+
+        function getCurrentOrderPricing() {
+            const hasBookmark = document.getElementById("addBookmarkCheckbox")?.checked || false;
+            const bookmarkCost = hasBookmark ? 5 : 0;
+
+            if (currentOrderMode === "ruler_only") {
+                return {
+                    mode: "ruler_only",
+                    hasBookmark,
+                    postage: 31,
+                    pendant: 0,
+                    ruler: 15,
+                    bookmark: bookmarkCost,
+                    total: 46 + bookmarkCost,
+                    label: hasBookmark ? "Samostatné 15cm 3D pravítko + vesmírná záložka" : "Samostatné 15cm 3D pravítko"
+                };
+            }
+            const hasRuler = currentOrderMode === "bundle" || (document.getElementById("addRulerCheckbox")?.checked || false);
+            return {
+                mode: hasRuler ? "bundle" : "pendant",
+                hasBookmark,
+                postage: 31,
+                pendant: 14,
+                ruler: hasRuler ? 15 : 0,
+                bookmark: bookmarkCost,
+                total: (hasRuler ? 60 : 45) + bookmarkCost,
+                label: [
+                    "Přívěsek Saturn #01 + karta",
+                    hasRuler ? "15cm 3D pravítko" : null,
+                    hasBookmark ? "vesmírná záložka" : null
+                ].filter(Boolean).join(" + ")
+            };
+        }
+
+        function setOrderMode(mode) {
+            currentOrderMode = mode;
+            const radio = document.querySelector(`input[name="orderType"][value="${mode}"]`);
+            if (radio) radio.checked = true;
+
+            const modePendantLabel = document.getElementById("modePendantLabel");
+            const modeBundleLabel = document.getElementById("modeBundleLabel");
+            const modeRulerOnlyLabel = document.getElementById("modeRulerOnlyLabel");
+
+            [modePendantLabel, modeBundleLabel, modeRulerOnlyLabel].forEach(el => {
+                if (!el) return;
+                el.classList.remove("border-saturn-gold", "bg-saturn-gold/10");
+                el.classList.add("border-white/15", "bg-space-950/60");
+            });
+
+            const activeLabel = mode === "pendant" ? modePendantLabel : (mode === "bundle" ? modeBundleLabel : modeRulerOnlyLabel);
+            if (activeLabel) {
+                activeLabel.classList.remove("border-white/15", "bg-space-950/60");
+                activeLabel.classList.add("border-saturn-gold", "bg-saturn-gold/10");
+            }
+
+            const slotSelectWrapper = document.getElementById("slotSelectWrapper");
+            const rulerOnlyInfoWrapper = document.getElementById("rulerOnlyInfoWrapper");
+            const rulerCheckboxBox = document.getElementById("rulerCheckboxBox");
+            const addRulerCheckbox = document.getElementById("addRulerCheckbox");
+
+            if (mode === "ruler_only") {
+                slotSelectWrapper.classList.add("hidden");
+                rulerOnlyInfoWrapper.classList.remove("hidden");
+                rulerCheckboxBox.classList.add("hidden");
+                addRulerCheckbox.checked = false;
+                document.getElementById("formMainTitle").textContent = "Objednávka 15cm 3D pravítka Cesty Kosmem";
+                document.getElementById("formSubtitle").textContent = "Samostatné dvoubarevné 3D pravítko (0–15 cm + měřítko planet) bez nutnosti volného slotu přívěsku. Cena 46 Kč (nebo 51 Kč se záložkou) pokrývá známku a filament.";
+            } else {
+                slotSelectWrapper.classList.remove("hidden");
+                rulerOnlyInfoWrapper.classList.add("hidden");
+                rulerCheckboxBox.classList.remove("hidden");
+                addRulerCheckbox.checked = (mode === "bundle");
+                document.getElementById("formMainTitle").textContent = "Žádost o slot z komunitní série";
+                document.getElementById("formSubtitle").textContent = "Vyplň údaje společně s rodičem. Po odeslání ti obratem potvrdím volný slot, zašlu platební údaje a přidělím vlastní tracking kód.";
+            }
+
+            updatePricingUI();
+            updateEmailPreview();
+        }
+
+        function toggleRulerAddon() {
+            const isChecked = document.getElementById("addRulerCheckbox").checked;
+            setOrderMode(isChecked ? "bundle" : "pendant");
+        }
+
+        function toggleBookmarkAddon() {
+            const isChecked = document.getElementById("addBookmarkCheckbox").checked;
+            const previewBtn = document.getElementById("previewSelectBookmarkBtn");
+            if (previewBtn) {
+                previewBtn.textContent = isChecked
+                    ? "✅ Vesmírná záložka přidána (+5 Kč)"
+                    : "🔖 Přidat vesmírnou záložku (+5 Kč)";
+            }
+            updatePricingUI();
+            updateEmailPreview();
+        }
+
+        function updatePricingUI() {
+            const p = getCurrentOrderPricing();
+
+            document.getElementById("rulerAddonPriceTag").textContent = `Celkem ${p.total} Kč`;
+            document.getElementById("bookmarkAddonPriceTag").textContent = p.hasBookmark ? `Přidáno (+5 Kč)` : `+5 Kč`;
+            document.getElementById("consentPriceText").textContent = `${p.total} Kč`;
+            document.getElementById("submitReservationBtn").textContent = `Vygenerovat objednávku (${p.total} Kč)`;
+
+            const previewBtn = document.getElementById("previewSelectRulerBtn");
+            if (previewBtn) {
+                previewBtn.textContent = p.ruler > 0
+                    ? "✅ Pravítko přidáno v objednávce"
+                    : "+ Přidat pravítko k Saturnu (+15 Kč)";
+            }
+
+            const titleEl = document.getElementById("priceBreakdownTitle");
+            const barPostage = document.getElementById("barPostage");
+            const barPendant = document.getElementById("barPendant");
+            const barRuler = document.getElementById("barRuler");
+            const barBookmark = document.getElementById("barBookmark");
+            const pendantCostCard = document.getElementById("pendantCostCard");
+            const rulerCostCard = document.getElementById("rulerCostCard");
+            const bookmarkCostCard = document.getElementById("bookmarkCostCard");
+            const cardsGrid = document.getElementById("priceBreakdownCards");
+
+            const postPct = ((p.postage / p.total) * 100).toFixed(1).replace(".", ",");
+            const pendPct = ((p.pendant / p.total) * 100).toFixed(1).replace(".", ",");
+            const rulPct = ((p.ruler / p.total) * 100).toFixed(1).replace(".", ",");
+            const bmkPct = ((p.bookmark / p.total) * 100).toFixed(1).replace(".", ",");
+
+            titleEl.textContent = `📊 Kam jde každá koruna ze ${p.total} Kč?`;
+            barPostage.style.width = `${(p.postage / p.total) * 100}%`;
+            barPendant.style.width = `${(p.pendant / p.total) * 100}%`;
+            barRuler.style.width = `${(p.ruler / p.total) * 100}%`;
+            barBookmark.style.width = `${(p.bookmark / p.total) * 100}%`;
+
+            document.getElementById("postagePctLabel").textContent = `${p.postage} Kč (${postPct} %)`;
+
+            let visibleCardCount = 2;
+
+            if (p.pendant > 0) {
+                pendantCostCard.classList.remove("hidden");
+                document.getElementById("pendantPctLabel").textContent = `${p.pendant} Kč (${pendPct} %)`;
+                visibleCardCount++;
+            } else {
+                pendantCostCard.classList.add("hidden");
+            }
+
+            if (p.ruler > 0) {
+                rulerCostCard.classList.remove("hidden");
+                document.getElementById("rulerPctLabel").textContent = `${p.mode === "ruler_only" ? "" : "+"}${p.ruler} Kč (${rulPct} %)`;
+                visibleCardCount++;
+            } else {
+                rulerCostCard.classList.add("hidden");
+            }
+
+            if (p.bookmark > 0) {
+                bookmarkCostCard.classList.remove("hidden");
+                document.getElementById("bookmarkPctLabel").textContent = `+${p.bookmark} Kč (${bmkPct} %)`;
+                visibleCardCount++;
+            } else {
+                bookmarkCostCard.classList.add("hidden");
+            }
+
+            cardsGrid.className = visibleCardCount >= 4
+                ? "grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm"
+                : "grid sm:grid-cols-3 gap-4 text-sm";
+        }
+
+        function selectRulerAddonFromPreview() {
+            setOrderMode("bundle");
+            document.getElementById("rezervace").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function selectBookmarkAddonFromPreview() {
+            const cb = document.getElementById("addBookmarkCheckbox");
+            cb.checked = true;
+            toggleBookmarkAddon();
+            document.getElementById("rezervace").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function selectStandaloneRulerOrder() {
+            setOrderMode("ruler_only");
+            document.getElementById("rezervace").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function renderRulerSvgTicks() {
+            const group = document.getElementById("rulerTicksGroup");
+            if (!group) return;
+
+            const startX = 68;
+            const pxPerMm = 5.0;
+            let svgContent = "";
+
+            for (let mm = 0; mm <= 150; mm++) {
+                const x = startX + mm * pxPerMm;
+                const isCm = mm % 10 === 0;
+                const isHalf = mm % 5 === 0 && !isCm;
+                const h = isCm ? 28 : (isHalf ? 19 : 11);
+                const w = isCm ? 2.4 : (isHalf ? 1.7 : 1.1);
+
+                svgContent += `<rect x="${x - w / 2}" y="8" width="${w}" height="${h}" fill="currentColor" class="ruler-accent" />`;
+                if (isCm) {
+                    svgContent += `<text x="${x}" y="51" text-anchor="middle" fill="currentColor" class="ruler-accent" font-family="JetBrains Mono, monospace" font-size="13" font-weight="bold">${mm / 10}</text>`;
+                }
+            }
+
+            const planets = [
+                { mm: 6, code: "Me", desc: "Merkur: ~58 mil. km od Slunce (0,6 cm v měřítku)" },
+                { mm: 11, code: "Ve", desc: "Venuše: ~108 mil. km od Slunce (1,1 cm v měřítku)" },
+                { mm: 15, code: "Ze", desc: "Země: ~150 mil. km od Slunce (1,5 cm v měřítku)" },
+                { mm: 23, code: "Ma", desc: "Mars: ~228 mil. km od Slunce (2,3 cm v měřítku)" },
+                { mm: 78, code: "Ju", desc: "Jupiter: ~778 mil. km od Slunce (7,8 cm v měřítku)" },
+                { mm: 143, code: "Sa", desc: "Saturn: ~1 430 mil. km od Slunce (14,3 cm v měřítku)" }
+            ];
+
+            svgContent += `<text x="${startX + 215}" y="143" fill="currentColor" class="ruler-accent" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" opacity="0.85">1 cm = 100 mil. km od Slunce</text>`;
+
+            planets.forEach(p => {
+                const px = startX + p.mm * pxPerMm;
+                svgContent += `
+                    <g onclick="showPlanetScaleInfo('${p.desc}')" class="cursor-pointer hover:opacity-80">
+                        <rect x="${px - 1.5}" y="141" width="3" height="16" fill="currentColor" class="ruler-accent" />
+                        <text x="${px}" y="135" text-anchor="middle" fill="currentColor" class="ruler-accent" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">${p.code}</text>
+                    </g>
+                `;
+            });
+
+            group.innerHTML = svgContent;
+            setRulerTheme("navy");
+        }
+
+        function showPlanetScaleInfo(text) {
+            document.getElementById("planetScaleInfo").textContent = "🪐 " + text;
+        }
+
+        function setRulerTheme(theme) {
+            const bodyRect = document.getElementById("rulerBodyRect");
+            const saturnBody = document.getElementById("rulerSaturnBody");
+            const saturnRing = document.getElementById("rulerSaturnRing");
+            const logoText = document.getElementById("rulerLogoText");
+            const ownerText = document.getElementById("rulerOwnerNameText");
+            const ticksGroup = document.getElementById("rulerTicksGroup");
+
+            const themes = {
+                navy: { bg: "#182038", accent: "#FFD166", owner: "#FFFFFF" },
+                black: { bg: "#0B0D13", accent: "#F8FAFC", owner: "#F5B841" },
+                purple: { bg: "#231438", accent: "#FDE09B", owner: "#FFFFFF" }
+            };
+            const t = themes[theme] || themes.navy;
+
+            bodyRect.setAttribute("fill", t.bg);
+            bodyRect.setAttribute("stroke", t.accent);
+            saturnBody.setAttribute("fill", t.accent);
+            saturnRing.setAttribute("stroke", t.accent);
+            logoText.setAttribute("fill", t.accent);
+            ownerText.setAttribute("fill", t.owner);
+            ticksGroup.style.color = t.accent;
+
+            ["navy", "black", "purple"].forEach(k => {
+                const btn = document.getElementById(`theme${k.charAt(0).toUpperCase() + k.slice(1)}Btn`);
+                if (!btn) return;
+                if (k === theme) {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-saturn-gold text-space-950 transition";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition";
+                }
+            });
+        }
+
+        function syncRulerNameFromPreview(val) {
+            const clean = val.trim();
+            document.getElementById("rulerOwnerNameText").textContent = clean ? `• ${clean}` : "";
+            const fanInput = document.getElementById("fanNameInput");
+            if (fanInput && fanInput.value !== val) {
+                fanInput.value = val;
+                updateEmailPreview();
+            }
+        }
+
+        function renderSlots() {
+            const winnerPill = document.getElementById("winnerStatusPill");
+            const winnerName = document.getElementById("winnerNameDisplay");
+            const winnerNote = document.getElementById("winnerNoteDisplay");
+
+            if (appData.winner.status === "reserved") {
+                winnerPill.textContent = "Rezervováno";
+                winnerPill.className = "text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30";
+            } else {
+                winnerPill.textContent = "Volné";
+                winnerPill.className = "text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+            }
+            winnerName.textContent = appData.winner.name || "Výherce soutěže ke 100 odběratelům";
+            winnerNote.textContent = appData.winner.note || "";
+
+            const grid = document.getElementById("slotsGrid");
+            const select = document.getElementById("slotSelect");
+            grid.innerHTML = "";
+            select.innerHTML = "";
+
+            let freeCount = 0;
+
+            appData.slots.forEach(slot => {
+                const isFree = slot.status === "free";
+                if (isFree) freeCount++;
+
+                const card = document.createElement("div");
+                card.className = isFree
+                    ? "glass-card rounded-2xl p-4 border border-emerald-500/30 flex flex-col justify-between gap-3 hover:border-emerald-400/60 transition"
+                    : "glass-card rounded-2xl p-4 border border-white/10 opacity-85 flex flex-col justify-between gap-3";
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono font-bold text-sm text-white">${slot.label}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isFree ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" : "bg-slate-700/60 text-slate-300 border border-white/10"}">
+                            ${isFree ? "Volné" : "Rezervováno"}
+                        </span>
+                    </div>
+                    <div class="py-1">
+                        <div class="text-sm font-semibold ${isFree ? "text-emerald-200" : "text-slate-300"}">
+                            ${isFree ? "Připraveno k rezervaci" : "Slot obsazen fanouškem"}
+                        </div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">
+                            ${isFree ? "45 Kč • +15 Kč pravítko • +5 Kč záložka" : "Detail zásilky po zadání tracking kódu"}
+                        </div>
+                    </div>
+                    ${isFree
+                        ? `<button type="button" onclick="quickSelectSlot(${slot.id})" class="w-full py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition">Vybrat slot ${slot.label}</button>`
+                        : `<div class="w-full py-2 rounded-xl bg-white/5 text-center text-slate-400 text-xs font-mono">Rezervováno</div>`
+                    }
+                `;
+                grid.appendChild(card);
+
+                const opt = document.createElement("option");
+                opt.value = slot.id;
+                opt.textContent = isFree
+                    ? `Slot ${slot.label} — VOLNÉ`
+                    : `Slot ${slot.label} — REZERVOVÁNO (Čekací listina)`;
+                select.appendChild(opt);
+            });
+
+            const badge = document.getElementById("slotsCounterBadge");
+            const soldOutBanner = document.getElementById("soldOutBanner");
+            if (freeCount > 0) {
+                badge.textContent = `Volné sloty: ${freeCount} z 5`;
+                badge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold self-start sm:self-auto";
+                soldOutBanner.classList.add("hidden");
+            } else {
+                badge.textContent = "Všech 5 slotů rezervováno";
+                badge.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold self-start sm:self-auto";
+                soldOutBanner.classList.remove("hidden");
+            }
+        }
+
+        function quickSelectSlot(slotId) {
+            if (currentOrderMode === "ruler_only") {
+                setOrderMode("pendant");
+            }
+            document.getElementById("slotSelect").value = slotId;
+            document.getElementById("rezervace").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function renderPoll() {
+            const container = document.getElementById("pollOptionsContainer");
+            const totalEl = document.getElementById("totalVotesCount");
+            container.innerHTML = "";
+
+            const totalVotes = appData.poll.options.reduce((sum, o) => sum + o.votes, 0);
+            totalEl.textContent = totalVotes;
+
+            appData.poll.options.forEach(opt => {
+                const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
+                const isSelected = appData.poll.userVotedId === opt.id;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => voteForPlanet(opt.id);
+                btn.className = `text-left p-4 rounded-2xl border transition relative overflow-hidden ${isSelected ? "bg-saturn-gold/15 border-saturn-gold" : "bg-space-950/70 border-white/10 hover:border-white/25"}`;
+
+                btn.innerHTML = `
+                    <div class="absolute inset-y-0 left-0 bg-saturn-gold/15 transition-all duration-500" style="width: ${pct}%"></div>
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="font-semibold text-sm text-white flex items-center gap-2">
+                            <span class="text-lg">${opt.emoji}</span> ${opt.name}
+                            ${isSelected ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-saturn-gold text-space-950 font-bold">TVŮJ HLAS</span>' : ''}
+                        </span>
+                        <span class="font-mono text-xs text-slate-300 font-bold">${pct} % (${opt.votes})</span>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function voteForPlanet(optionId) {
+            if (appData.poll.userVotedId === optionId) return;
+            if (appData.poll.userVotedId) {
+                const prev = appData.poll.options.find(o => o.id === appData.poll.userVotedId);
+                if (prev && prev.votes > 0) prev.votes--;
+            }
+            const target = appData.poll.options.find(o => o.id === optionId);
+            if (target) {
+                target.votes++;
+                appData.poll.userVotedId = optionId;
+                saveAppData();
+                renderPoll();
+                const fb = document.getElementById("pollFeedback");
+                fb.textContent = `Díky! Tvůj hlas pro planetu ${target.name} byl započítán.`;
+                fb.classList.remove("hidden");
+            }
+        }
+
+        function verifyCardSerial() {
+            const rawCode = document.getElementById("serialInput").value.trim().toUpperCase();
+            const msgEl = document.getElementById("verifyMessage");
+            const dlBtn = document.getElementById("downloadCardPngBtn");
+
+            if (!rawCode) {
+                msgEl.textContent = "Zadej prosím sériový kód z kartičky.";
+                msgEl.className = "text-xs text-amber-300 block";
+                return;
+            }
+
+            let found = null;
+            if (appData.winner.serial && appData.winner.serial.toUpperCase() === rawCode) {
+                found = {
+                    serial: appData.winner.serial.toUpperCase(),
+                    owner: appData.winner.name || "Výherce soutěže 1/1",
+                    editionLabel: "VÍTĚZNÝ KUS 1/1"
+                };
+            } else {
+                const slot = appData.slots.find(s => s.serial && s.serial.toUpperCase() === rawCode);
+                if (slot) {
+                    found = {
+                        serial: slot.serial.toUpperCase(),
+                        owner: slot.status === "reserved" && slot.owner ? slot.owner : `Rezervovaný držitel (${slot.label})`,
+                        editionLabel: `KOMUNITNÍ SÉRIE ${slot.label}`
+                    };
+                }
+            }
+
+            if (!found) {
+                verifiedCardRecord = null;
+                dlBtn.classList.add("hidden");
+                msgEl.textContent = "❌ Tento sériový kód nebyl v databázi edice Saturn #01 nalezen.";
+                msgEl.className = "text-xs text-rose-400 block";
+                document.getElementById("cardVisualBadge").textContent = "NEOVĚŘENO";
+                document.getElementById("cardVisualOwner").textContent = "Neznámý kód";
+                return;
+            }
+
+            verifiedCardRecord = found;
+            document.getElementById("cardVisualBadge").textContent = found.serial;
+            document.getElementById("cardVisualOwner").textContent = found.owner;
+            msgEl.textContent = `✅ Pravost kartičky ${found.serial} potvrzena! Níže si můžeš stáhnout její digitální kopii.`;
+            msgEl.className = "text-xs text-emerald-400 block";
+            dlBtn.classList.remove("hidden");
+        }
+
+        function downloadVerifiedCardPng() {
+            if (!verifiedCardRecord) return;
+            const canvas = document.createElement("canvas");
+            canvas.width = 900;
+            canvas.height = 540;
+            const ctx = canvas.getContext("2d");
+
+            const grad = ctx.createLinearGradient(0, 0, 900, 540);
+            grad.addColorStop(0, "#162044");
+            grad.addColorStop(0.5, "#0B1126");
+            grad.addColorStop(1, "#1A1429");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 900, 540);
+
+            ctx.strokeStyle = "#F5B841";
+            ctx.lineWidth = 8;
+            ctx.strokeRect(20, 20, 860, 500);
+
+            ctx.fillStyle = "#F5B841";
+            ctx.font = "bold 22px monospace";
+            ctx.fillText("CESTY KOSMEM • OFICIÁLNÍ SBĚRATELSKÁ KARTIČKA", 55, 78);
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "bold 54px sans-serif";
+            ctx.fillText("SATURN #01", 55, 145);
+
+            ctx.fillStyle = "#FDE09B";
+            ctx.font = "bold 26px monospace";
+            ctx.fillText(verifiedCardRecord.serial, 630, 82);
+
+            ctx.beginPath();
+            ctx.arc(710, 275, 72, 0, Math.PI * 2);
+            ctx.fillStyle = "#F5B841";
+            ctx.fill();
+
+            ctx.save();
+            ctx.translate(710, 275);
+            ctx.rotate(-0.22);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 145, 34, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = "#FDE09B";
+            ctx.lineWidth = 14;
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = "#94A3B8";
+            ctx.font = "20px monospace";
+            ctx.fillText("PRŮMĚR PLANETY: 116 460 km", 55, 230);
+            ctx.fillText("POČET MĚSÍCŮ:   146", 55, 270);
+            ctx.fillText("VÝROBA:         3D TISK PLA+ (ČR)", 55, 310);
+            ctx.fillText(`EDICE:          ${verifiedCardRecord.editionLabel}`, 55, 350);
+
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "bold 26px sans-serif";
+            ctx.fillText(`Držitel: ${verifiedCardRecord.owner}`, 55, 445);
+
+            ctx.fillStyle = "#34D399";
+            ctx.font = "bold 20px monospace";
+            ctx.fillText("● DIGITÁLNĚ OVĚŘENO", 55, 485);
+
+            const link = document.createElement("a");
+            link.download = `Karta_${verifiedCardRecord.serial.replace(/\//g, "-")}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }
+
+        function syncPreviewName(val) {
+            const clean = val.trim();
+            const rulerPreviewInput = document.getElementById("rulerPreviewNameInput");
+            if (rulerPreviewInput && rulerPreviewInput.value !== val) {
+                rulerPreviewInput.value = val;
+                document.getElementById("rulerOwnerNameText").textContent = clean ? `• ${clean}` : "";
+            }
+            updateEmailPreview();
+        }
+
+        function buildOrderEmailData() {
+            const fanName = document.getElementById("fanNameInput").value.trim() || "[Jméno diváka]";
+            const slotId = Number(document.getElementById("slotSelect").value);
+            const slotObj = appData.slots.find(s => s.id === slotId) || appData.slots[0];
+            const parentEmail = document.getElementById("parentEmailInput").value.trim() || "[E-mail rodiče]";
+            const address = document.getElementById("addressInput").value.trim() || "[Doručovací adresa]";
+            const pricing = getCurrentOrderPricing();
+
+            const subject = pricing.mode === "ruler_only"
+                ? `Cesty Kosmem - Objednávka 15cm 3D pravítka${pricing.hasBookmark ? " + záložky" : ""} (${pricing.total} Kč) - ${fanName}`
+                : `Cesty Kosmem - Žádost o Saturn #01 (${slotObj.label}) - ${pricing.total} Kč - ${fanName}`;
+
+            const costLines = [
+                `• Poštovní známka a obálka: ${pricing.postage} Kč`,
+                pricing.pendant > 0 ? `• 3D přívěsek Saturn + karta: ${pricing.pendant} Kč` : null,
+                pricing.ruler > 0 ? `• 15cm 3D pravítko Cesty Kosmem: ${pricing.ruler} Kč` : null,
+                pricing.bookmark > 0 ? `• 3D vesmírná záložka do knihy: ${pricing.bookmark} Kč` : null,
+                `• Celkem k úhradě po potvrzení: ${pricing.total} Kč (0 Kč zisk)`
+            ].filter(Boolean).join("\n");
+
+            const body = [
+                `Ahoj Cesty Kosmem,`,
+                ``,
+                `rádi bychom objednali merch z komunitní edice:`,
+                `• Vybraná varianta: ${pricing.label}`,
+                pricing.mode === "ruler_only"
+                    ? `• Typ zásilky: Samostatné 15cm 3D pravítko (bez slotu přívěsku)`
+                    : `• Preferovaný slot: ${slotObj.label}`,
+                `• Jméno / přezdívka (na kartičku / pravítko): ${fanName}`,
+                `• Kontaktní e-mail rodiče: ${parentEmail}`,
+                `• Doručovací adresa: ${address}`,
+                ``,
+                `Rozpis nákladů:`,
+                costLines,
+                ``,
+                `Objednávku posílám se souhlasem rodiče. Prosím o potvrzení a zaslání sledovacího kódu.`,
+                `Děkujeme!`
+            ].join("\n");
+
+            return { subject, body };
+        }
+
+        function updateEmailPreview() {
+            const resultBox = document.getElementById("orderResultBox");
+            if (resultBox.classList.contains("hidden")) return;
+            const { subject, body } = buildOrderEmailData();
+            document.getElementById("generatedEmailPreview").textContent = `Předmět: ${subject}\n\n${body}`;
+            document.getElementById("mailtoLinkBtn").href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function handleReservationSubmit(e) {
+            e.preventDefault();
+            const refCode = "REQ-" + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById("generatedRefCode").textContent = refCode;
+            const resultBox = document.getElementById("orderResultBox");
+            resultBox.classList.remove("hidden");
+            updateEmailPreview();
+            resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function copyOrderTextToClipboard() {
+            const { subject, body } = buildOrderEmailData();
+            const fullText = `Předmět: ${subject}\n\n${body}`;
+            navigator.clipboard.writeText(fullText).then(() => {
+                alert("Text objednávky byl zkopírován do schránky! Nyní ho můžeš vložit do e-mailu.");
+            });
+        }
+
+        function renderFaqAccordion() {
+            const container = document.getElementById("faqAccordionContainer");
+            container.innerHTML = "";
+            appData.faqs.forEach((item) => {
+                const div = document.createElement("div");
+                div.className = "faq-item glass-card rounded-2xl px-5 py-4 border border-white/10";
+                div.innerHTML = `
+                    <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full flex items-center justify-between gap-4 text-left">
+                        <span class="font-semibold text-sm sm:text-base text-white">${item.q}</span>
+                        <span class="faq-chevron text-saturn-gold transition-transform duration-300 shrink-0">▼</span>
+                    </button>
+                    <div class="faq-answer text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        ${item.a}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function searchTrackingNumber() {
+            const query = document.getElementById("trackingSearchInput").value.trim().toUpperCase();
+            const errBox = document.getElementById("trackingErrorBox");
+            const resCard = document.getElementById("trackingResultCard");
+
+            if (!query) return;
+
+            let match = null;
+            if (appData.winner.trackingCode && appData.winner.trackingCode.toUpperCase() === query) {
+                const extras = [
+                    appData.winner.hasRuler ? "+ 15cm pravítko" : null,
+                    appData.winner.hasBookmark ? "+ záložka" : null
+                ].filter(Boolean).join(" ");
+                match = {
+                    code: appData.winner.trackingCode.toUpperCase(),
+                    label: `Výherce 1/1 • ${appData.winner.name || "Vítěz"}${extras ? " (" + extras + ")" : ""}`,
+                    stage: Number(appData.winner.stage) || 1,
+                    note: appData.winner.trkNote || "Přívěsek se připravuje."
+                };
+            } else {
+                const slot = appData.slots.find(s => s.trackingCode && s.trackingCode.toUpperCase() === query);
+                if (slot) {
+                    const extras = [
+                        slot.hasRuler ? "+ 15cm pravítko (60 Kč)" : null,
+                        slot.hasBookmark ? "+ záložka (+5 Kč)" : null
+                    ].filter(Boolean).join(" ");
+                    match = {
+                        code: slot.trackingCode.toUpperCase(),
+                        label: `Slot ${slot.label} • ${slot.owner || "Rezervovaný fanoušek"}${extras ? " (" + extras + ")" : ""}`,
+                        stage: Number(slot.stage) || 1,
+                        note: slot.trkNote || "Zásilka se připravuje."
+                    };
+                } else {
+                    const rOrder = (appData.rulerOrders || []).find(r => r.trackingCode && r.trackingCode.toUpperCase() === query);
+                    if (rOrder) {
+                        const priceTxt = rOrder.hasBookmark ? "51 Kč (pravítko + záložka)" : "46 Kč";
+                        match = {
+                            code: rOrder.trackingCode.toUpperCase(),
+                            label: `Samostatné 15cm 3D pravítko (${priceTxt}) • ${rOrder.owner || "Objednatel"}`,
+                            stage: Number(rOrder.stage) || 1,
+                            note: rOrder.trkNote || "Pravítko se tiskne."
+                        };
+                    }
+                }
+            }
+
+            if (!match) {
+                errBox.classList.remove("hidden");
+                resCard.classList.add("hidden");
+                return;
+            }
+
+            errBox.classList.add("hidden");
+            resCard.classList.remove("hidden");
+
+            document.getElementById("trkCodeDisplay").textContent = match.code;
+            document.getElementById("trkOwnerDisplay").textContent = match.label;
+            document.getElementById("trkNoteDisplay").textContent = match.note;
+
+            for (let i = 1; i <= 4; i++) {
+                const box = document.getElementById(`step${i}Box`);
+                if (i <= match.stage) {
+                    box.className = "p-3 rounded-xl border border-saturn-gold/60 bg-saturn-gold/15 text-white text-center transition";
+                } else {
+                    box.className = "p-3 rounded-xl border border-white/10 bg-white/5 text-slate-500 text-center transition";
+                }
+            }
+        }
+
+        // --- Skrytý Admin Panel + spolehlivé SHA-256 i přes file:// ---
+        function handleSecretCornerClick() {
+            secretClicks++;
+            clearTimeout(secretClickTimer);
+            secretClickTimer = setTimeout(() => { secretClicks = 0; }, 3000);
+            if (secretClicks >= 5) {
+                secretClicks = 0;
+                document.getElementById("adminPasswordInput").value = "";
+                document.getElementById("adminLoginError").classList.add("hidden");
+                document.getElementById("adminLoginModal").classList.remove("hidden");
+                setTimeout(() => document.getElementById("adminPasswordInput").focus(), 50);
+            }
+        }
+
+        function sha256Fallback(ascii) {
+            function rightRotate(value, amount) {
+                return (value >>> amount) | (value << (32 - amount));
+            }
+            const mathPow = Math.pow;
+            const maxWord = mathPow(2, 32);
+            let result = "";
+            const words = [];
+            const asciiBitLength = ascii.length * 8;
+            const hash = [];
+            const k = [];
+            let primeCounter = 0;
+            const isComposite = {};
+            for (let candidate = 2; primeCounter < 64; candidate++) {
+                if (!isComposite[candidate]) {
+                    for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+                    hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+                    k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+                }
+            }
+            ascii += "\x80";
+            while ((ascii.length % 64) - 56) ascii += "\x00";
+            for (let i = 0; i < ascii.length; i++) {
+                const j = ascii.charCodeAt(i);
+                words[i >> 2] |= j << (((3 - i) % 4) * 8);
+            }
+            words[words.length] = (asciiBitLength / maxWord) | 0;
+            words[words.length] = asciiBitLength;
+
+            for (let j = 0; j < words.length;) {
+                const w = words.slice(j, (j += 16));
+                const oldHash = hash.slice(0);
+                for (let i = 0; i < 64; i++) {
+                    const w15 = w[i - 15], w2 = w[i - 2];
+                    const a = hash[0], e = hash[4];
+                    const temp1 = hash[7]
+                        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                        + ((e & hash[5]) ^ (~e & hash[6]))
+                        + k[i]
+                        + (w[i] = (i < 16) ? w[i] : (
+                            w[i - 16]
+                            + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                            + w[i - 7]
+                            + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                        ) | 0);
+                    const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                    hash.unshift((temp1 + temp2) | 0);
+                    hash[4] = (hash[4] + temp1) | 0;
+                    hash.pop();
+                }
+                for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+            }
+            for (let i = 0; i < 8; i++) {
+                for (let j = 3; j + 1; j--) {
+                    const b = (hash[i] >> (j * 8)) & 255;
+                    result += ((b < 16) ? 0 : "") + b.toString(16);
+                }
+            }
+            return result;
+        }
+
+        async function sha256Hex(str) {
+            const utf8Bytes = new TextEncoder().encode(str);
+            if (window.crypto && window.crypto.subtle) {
+                try {
+                    const buf = await window.crypto.subtle.digest("SHA-256", utf8Bytes);
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+                } catch (e) {}
+            }
+            let binary = "";
+            for (let i = 0; i < utf8Bytes.length; i++) binary += String.fromCharCode(utf8Bytes[i]);
+            return sha256Fallback(binary);
+        }
+
+        async function verifyAdminPassword() {
+            const pwd = document.getElementById("adminPasswordInput").value;
+            const digest = await sha256Hex(ADMIN_SALT + pwd);
+            if (digest === ADMIN_HASH) {
+                document.getElementById("adminLoginModal").classList.add("hidden");
+                openAdminDashboard();
+            } else {
+                document.getElementById("adminLoginError").classList.remove("hidden");
+            }
+        }
+
+        function closeAdminModals() {
+            document.getElementById("adminLoginModal").classList.add("hidden");
+            document.getElementById("adminDashboardModal").classList.add("hidden");
+        }
+
+        function openAdminDashboard() {
+            document.getElementById("adminWinnerStatus").value = appData.winner.status;
+            document.getElementById("adminWinnerName").value = appData.winner.name;
+            document.getElementById("adminWinnerTracking").value = appData.winner.trackingCode;
+            document.getElementById("adminWinnerStage").value = appData.winner.stage;
+            document.getElementById("adminWinnerSerial").value = appData.winner.serial;
+            document.getElementById("adminWinnerAddress").value = appData.winner.address || "";
+            document.getElementById("adminWinnerTrkNote").value = appData.winner.trkNote;
+            document.getElementById("adminWinnerHasRuler").checked = !!appData.winner.hasRuler;
+            document.getElementById("adminWinnerHasBookmark").checked = !!appData.winner.hasBookmark;
+
+            renderAdminSlotsList();
+            renderAdminRulerOrdersList();
+            renderAdminFaqList();
+            document.getElementById("adminDashboardModal").classList.remove("hidden");
+        }
+
+        function renderAdminSlotsList() {
+            const list = document.getElementById("adminSlotsList");
+            list.innerHTML = "";
+            appData.slots.forEach((slot, idx) => {
+                const row = document.createElement("div");
+                row.className = "bg-space-950/70 p-4 rounded-2xl border border-white/10 space-y-3";
+                row.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono font-bold text-saturn-gold text-sm">Slot ${slot.label}</span>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label class="flex items-center gap-1.5 text-xs text-indigo-200 cursor-pointer bg-indigo-500/10 border border-indigo-400/25 px-2.5 py-1 rounded-lg">
+                                <input type="checkbox" id="admSlotRuler_${idx}" ${slot.hasRuler ? "checked" : ""} class="w-3.5 h-3.5 rounded text-saturn-gold">
+                                <span>📏 + Pravítko (60 Kč)</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 text-xs text-emerald-200 cursor-pointer bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-1 rounded-lg">
+                                <input type="checkbox" id="admSlotBookmark_${idx}" ${slot.hasBookmark ? "checked" : ""} class="w-3.5 h-3.5 rounded text-saturn-gold">
+                                <span>🔖 + Záložka (+5 Kč)</span>
+                            </label>
+                            <button type="button" onclick="printSlotEnvelope(${idx})" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-lg transition">
+                                ✉️ Vytisknout štítek obálky
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Veřejný stav</label>
+                            <select id="admSlotStatus_${idx}" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                <option value="free" ${slot.status === "free" ? "selected" : ""}>Volné</option>
+                                <option value="reserved" ${slot.status === "reserved" ? "selected" : ""}>Rezervováno</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Jméno / přezdívka (soukromé)</label>
+                            <input type="text" id="admSlotOwner_${idx}" value="${slot.owner || ""}" placeholder="Jméno fanouška" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Tracking kód</label>
+                            <input type="text" id="admSlotTrk_${idx}" value="${slot.trackingCode || ""}" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-saturn-gold uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Fáze (1–4)</label>
+                            <select id="admSlotStage_${idx}" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                <option value="1" ${Number(slot.stage) === 1 ? "selected" : ""}>1 - Rezervováno</option>
+                                <option value="2" ${Number(slot.stage) === 2 ? "selected" : ""}>2 - 3D Tisk</option>
+                                <option value="3" ${Number(slot.stage) === 3 ? "selected" : ""}>3 - Zabaleno</option>
+                                <option value="4" ${Number(slot.stage) === 4 ? "selected" : ""}>4 - Odesláno</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Sériové č. karty</label>
+                            <input type="text" id="admSlotSerial_${idx}" value="${slot.serial || ""}" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white uppercase">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Adresa na obálku (soukromé)</label>
+                            <input type="text" id="admSlotAddr_${idx}" value="${slot.address || ""}" placeholder="Jméno, Ulice 12, 110 00 Město" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Poznámka v trackingu (vidí jen majitel kódu)</label>
+                            <input type="text" id="admSlotNote_${idx}" value="${slot.trkNote || ""}" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function renderAdminRulerOrdersList() {
+            const list = document.getElementById("adminRulerOrdersList");
+            if (!list) return;
+            list.innerHTML = "";
+            if (!appData.rulerOrders || appData.rulerOrders.length === 0) {
+                list.innerHTML = `<div class="text-xs text-slate-500 bg-space-950/50 border border-white/5 rounded-xl p-3">Zatím nejsou zadané žádné samostatné objednávky pravítka (46 Kč).</div>`;
+                return;
+            }
+            appData.rulerOrders.forEach((ord, idx) => {
+                const row = document.createElement("div");
+                row.className = "bg-space-950/70 p-3.5 rounded-2xl border border-emerald-500/20 space-y-2";
+                row.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono text-xs text-emerald-300 font-bold">Pravítko #${idx + 1} (${ord.hasBookmark ? "51 Kč se záložkou" : "46 Kč"})</span>
+                        <div class="flex items-center gap-3">
+                            <label class="flex items-center gap-1.5 text-xs text-emerald-200 cursor-pointer">
+                                <input type="checkbox" id="admRulerBmk_${idx}" ${ord.hasBookmark ? "checked" : ""} class="w-3.5 h-3.5 rounded text-saturn-gold">
+                                <span>🔖 + Záložka (+5 Kč)</span>
+                            </label>
+                            <button type="button" onclick="printStandaloneRulerEnvelope(${idx})" class="bg-white/10 hover:bg-white/20 text-white text-xs px-2.5 py-1 rounded-lg">✉️ Obálka</button>
+                            <button type="button" onclick="removeStandaloneRulerOrder(${idx})" class="text-rose-400 hover:text-rose-300 text-xs">Smazat</button>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                        <input type="text" id="admRulerOwner_${idx}" value="${ord.owner || ""}" placeholder="Jméno na pravítko" class="bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        <input type="text" id="admRulerTrk_${idx}" value="${ord.trackingCode || ""}" placeholder="CK-PRAV-01" class="bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-saturn-gold uppercase">
+                        <select id="admRulerStage_${idx}" class="bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                            <option value="1" ${Number(ord.stage) === 1 ? "selected" : ""}>1 - Objednáno</option>
+                            <option value="2" ${Number(ord.stage) === 2 ? "selected" : ""}>2 - 3D Tisk</option>
+                            <option value="3" ${Number(ord.stage) === 3 ? "selected" : ""}>3 - Zabaleno</option>
+                            <option value="4" ${Number(ord.stage) === 4 ? "selected" : ""}>4 - Odesláno</option>
+                        </select>
+                        <input type="text" id="admRulerAddr_${idx}" value="${ord.address || ""}" placeholder="Adresa příjemce" class="bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                    </div>
+                    <input type="text" id="admRulerNote_${idx}" value="${ord.trkNote || ""}" placeholder="Poznámka v trackingu" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function addStandaloneRulerOrderRow() {
+            const num = (appData.rulerOrders?.length || 0) + 1;
+            appData.rulerOrders.push({
+                owner: "",
+                address: "",
+                hasBookmark: false,
+                trackingCode: `CK-PRAV-0${num}`,
+                stage: 1,
+                trkNote: "Objednávka 15cm 3D pravítka přijata."
+            });
+            renderAdminRulerOrdersList();
+        }
+
+        function removeStandaloneRulerOrder(idx) {
+            appData.rulerOrders.splice(idx, 1);
+            renderAdminRulerOrdersList();
+        }
+
+        function renderAdminFaqList() {
+            const list = document.getElementById("adminFaqList");
+            list.innerHTML = "";
+            appData.faqs.forEach((f, idx) => {
+                const div = document.createElement("div");
+                div.className = "bg-space-950/70 p-3.5 rounded-xl border border-white/10 space-y-2";
+                div.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono text-slate-400">Otázka #${idx + 1}</span>
+                        <button type="button" onclick="deleteFaqItem(${idx})" class="text-xs text-rose-400 hover:text-rose-300">Smazat</button>
+                    </div>
+                    <input type="text" id="admFaqQ_${idx}" value="${f.q.replace(/"/g, "&quot;")}" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white font-semibold">
+                    <textarea id="admFaqA_${idx}" rows="2" class="w-full bg-space-900 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-slate-300">${f.a}</textarea>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function addNewFaqItem() {
+            appData.faqs.push({ q: "Nová otázka pro rodiče", a: "Odpověď na otázku..." });
+            renderAdminFaqList();
+        }
+
+        function deleteFaqItem(idx) {
+            appData.faqs.splice(idx, 1);
+            renderAdminFaqList();
+        }
+
+        function saveAdminChanges() {
+            appData.winner.status = document.getElementById("adminWinnerStatus").value;
+            appData.winner.name = document.getElementById("adminWinnerName").value.trim();
+            appData.winner.trackingCode = document.getElementById("adminWinnerTracking").value.trim().toUpperCase();
+            appData.winner.stage = Number(document.getElementById("adminWinnerStage").value);
+            appData.winner.serial = document.getElementById("adminWinnerSerial").value.trim().toUpperCase();
+            appData.winner.address = document.getElementById("adminWinnerAddress").value.trim();
+            appData.winner.trkNote = document.getElementById("adminWinnerTrkNote").value.trim();
+            appData.winner.hasRuler = document.getElementById("adminWinnerHasRuler").checked;
+            appData.winner.hasBookmark = document.getElementById("adminWinnerHasBookmark").checked;
+
+            appData.slots.forEach((slot, idx) => {
+                slot.status = document.getElementById(`admSlotStatus_${idx}`).value;
+                slot.owner = document.getElementById(`admSlotOwner_${idx}`).value.trim();
+                slot.trackingCode = document.getElementById(`admSlotTrk_${idx}`).value.trim().toUpperCase();
+                slot.stage = Number(document.getElementById(`admSlotStage_${idx}`).value);
+                slot.serial = document.getElementById(`admSlotSerial_${idx}`).value.trim().toUpperCase();
+                slot.address = document.getElementById(`admSlotAddr_${idx}`).value.trim();
+                slot.trkNote = document.getElementById(`admSlotNote_${idx}`).value.trim();
+                slot.hasRuler = document.getElementById(`admSlotRuler_${idx}`).checked;
+                slot.hasBookmark = document.getElementById(`admSlotBookmark_${idx}`).checked;
+            });
+
+            if (appData.rulerOrders) {
+                appData.rulerOrders.forEach((ord, idx) => {
+                    const ownerEl = document.getElementById(`admRulerOwner_${idx}`);
+                    if (!ownerEl) return;
+                    ord.owner = ownerEl.value.trim();
+                    ord.trackingCode = document.getElementById(`admRulerTrk_${idx}`).value.trim().toUpperCase();
+                    ord.stage = Number(document.getElementById(`admRulerStage_${idx}`).value);
+                    ord.address = document.getElementById(`admRulerAddr_${idx}`).value.trim();
+                    ord.trkNote = document.getElementById(`admRulerNote_${idx}`).value.trim();
+                    ord.hasBookmark = document.getElementById(`admRulerBmk_${idx}`).checked;
+                });
+            }
+
+            appData.faqs = appData.faqs.map((_, idx) => ({
+                q: document.getElementById(`admFaqQ_${idx}`).value.trim(),
+                a: document.getElementById(`admFaqA_${idx}`).value.trim()
+            }));
+
+            saveAppData();
+            renderSlots();
+            renderFaqAccordion();
+            closeAdminModals();
+        }
+
+        function resetAllToDefaults() {
+            if (!confirm("Opravdu chceš obnovit všechna data do výchozího stavu?")) return;
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveAppData();
+            renderSlots();
+            renderPoll();
+            renderFaqAccordion();
+            openAdminDashboard();
+        }
+
+        function fillPrintGeneratorFromPreset() {
+            const val = document.getElementById("printPresetSelect").value;
+            if (val === "winner") {
+                document.getElementById("printSerialInput").value = document.getElementById("adminWinnerSerial").value || "SAT-01-WIN";
+                document.getElementById("printOwnerInput").value = document.getElementById("adminWinnerName").value || "Výherce 1/1";
+                document.getElementById("printTrackingInput").value = document.getElementById("adminWinnerTracking").value || "CK-SAT-WIN1";
+                document.getElementById("printAddressInput").value = document.getElementById("adminWinnerAddress").value || "";
+            } else if (val.startsWith("slot-")) {
+                const idx = Number(val.split("-")[1]) - 1;
+                document.getElementById("printSerialInput").value = document.getElementById(`admSlotSerial_${idx}`).value;
+                document.getElementById("printOwnerInput").value = document.getElementById(`admSlotOwner_${idx}`).value || `Slot #${idx + 1}/5`;
+                document.getElementById("printTrackingInput").value = document.getElementById(`admSlotTrk_${idx}`).value;
+                document.getElementById("printAddressInput").value = document.getElementById(`admSlotAddr_${idx}`).value || "";
+            }
+        }
+
+        function buildContentsLabel(hasPendant, hasRuler, hasBookmark, isFreeGift = false) {
+            const parts = [];
+            if (hasPendant) parts.push("Přívěsek Saturn #01 + Karta");
+            if (hasRuler) parts.push("15cm 3D Pravítko");
+            if (hasBookmark) parts.push("Vesmírná záložka");
+
+            let priceSum = 0;
+            if (!isFreeGift) {
+                if (hasPendant && hasRuler) priceSum = 60;
+                else if (hasPendant) priceSum = 45;
+                else if (hasRuler) priceSum = 46;
+                if (hasBookmark) priceSum += 5;
+            }
+            const priceStr = isFreeGift ? "0 Kč" : `${priceSum} Kč`;
+            return `${parts.join(" + ")} (${priceStr})`;
+        }
+
+        function printWinnerEnvelope() {
+            openEnvelopePrintWindow({
+                serial: document.getElementById("adminWinnerSerial").value || "SAT-01-WIN",
+                owner: document.getElementById("adminWinnerName").value || "Výherce 1/1",
+                tracking: document.getElementById("adminWinnerTracking").value || "CK-SAT-WIN1",
+                address: document.getElementById("adminWinnerAddress").value || "Doplnit adresu příjemce",
+                contents: buildContentsLabel(
+                    true,
+                    document.getElementById("adminWinnerHasRuler").checked,
+                    document.getElementById("adminWinnerHasBookmark").checked,
+                    true
+                )
+            });
+        }
+
+        function printSlotEnvelope(idx) {
+            openEnvelopePrintWindow({
+                serial: document.getElementById(`admSlotSerial_${idx}`).value,
+                owner: document.getElementById(`admSlotOwner_${idx}`).value || `Slot #${idx + 1}/5`,
+                tracking: document.getElementById(`admSlotTrk_${idx}`).value,
+                address: document.getElementById(`admSlotAddr_${idx}`).value || "Doplnit adresu příjemce",
+                contents: buildContentsLabel(
+                    true,
+                    document.getElementById(`admSlotRuler_${idx}`).checked,
+                    document.getElementById(`admSlotBookmark_${idx}`).checked,
+                    false
+                )
+            });
+        }
+
+        function printStandaloneRulerEnvelope(idx) {
+            openEnvelopePrintWindow({
+                serial: "PRAVITKO-01",
+                owner: document.getElementById(`admRulerOwner_${idx}`).value || `Objednatel #${idx + 1}`,
+                tracking: document.getElementById(`admRulerTrk_${idx}`).value || "CK-PRAV-01",
+                address: document.getElementById(`admRulerAddr_${idx}`).value || "Doplnit adresu příjemce",
+                contents: buildContentsLabel(
+                    false,
+                    true,
+                    document.getElementById(`admRulerBmk_${idx}`).checked,
+                    false
+                )
+            });
+        }
+
+        function openEnvelopePrintWindow(info) {
+            const win = window.open("", "_blank");
+            win.document.write(`
+                <!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><title>Štítek obálky - ${info.serial}</title>
+                <style>
+                    body { font-family: 'Segoe UI', Arial, sans-serif; padding: 24px; color: #0f172a; }
+                    .env { width: 162mm; height: 114mm; border: 2px dashed #64748b; padding: 14mm; box-sizing: border-box; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+                    .sender { font-size: 11px; color: #475569; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; max-width: 75mm; }
+                    .stamp { position: absolute; top: 12mm; right: 12mm; width: 28mm; height: 32mm; border: 1.5px solid #94a3b8; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; color: #64748b; }
+                    .recipient { margin-left: 58mm; margin-top: 12mm; font-size: 16px; line-height: 1.5; font-weight: 700; }
+                    .footer { display: flex; justify-content: space-between; font-family: monospace; font-size: 11px; color: #334155; border-top: 1px solid #cbd5e1; padding-top: 6px; }
+                </style></head><body onload="window.print()">
+                    <div class="env">
+                        <div class="sender"><strong>ODESÍLATEL:</strong><br>Cesty Kosmem (YouTube)<br>Komunitní edice Saturn #01</div>
+                        <div class="stamp">ZNÁMKA<br>ČP</div>
+                        <div class="recipient">PŘÍJEMCE:<br>${(info.address || "").replace(/\n/g, "<br>")}</div>
+                        <div class="footer"><span>Obsah: ${info.contents}</span><span>Tracking: ${info.tracking}</span></div>
+                    </div>
+                </body></html>
+            `);
+            win.document.close();
+        }
+
+        function openPrintSheet(mode) {
+            const serial = document.getElementById("printSerialInput").value.trim() || "SAT-01-01/05";
+            const owner = document.getElementById("printOwnerInput").value.trim() || "Fanoušek Cesty Kosmem";
+            const tracking = document.getElementById("printTrackingInput").value.trim() || "CK-SAT-101";
+            const address = document.getElementById("printAddressInput").value.trim() || "Jméno Příjemce, Ulice 12, 110 00 Město";
+
+            const cardHtml = `
+                <div class="section-title">1. SBĚRATELSKÁ KARTIČKA A6 (Vystřihnout a přeložit napůl)</div>
+                <div class="card-pair">
+                    <div class="card-front">
+                        <div class="cf-top"><span>CESTY KOSMEM • EDICE #01</span><span>${serial}</span></div>
+                        <div class="cf-planet">🪐</div>
+                        <div class="cf-title">SATURN</div>
+                        <div class="cf-sub">Limitovaná komunitní 3D série</div>
+                        <div class="cf-stats">
+                            <div><small>PRŮMĚR</small><strong>116 460 km</strong></div>
+                            <div><small>MĚSÍCE</small><strong>146</strong></div>
+                            <div><small>MATERIÁL</small><strong>3D PLA+</strong></div>
+                        </div>
+                        <div class="cf-owner">Držitel: <strong>${owner}</strong></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="cb-header">CERTIFIKÁT PRAVOSTI • CESTY KOSMEM</div>
+                        <p>Děkuji za podporu astronomického kanálu <strong>Cesty Kosmem</strong>! Tento přívěsek a sběratelská kartička jsou součástí první komunitní edice.</p>
+                        <div class="cb-box">
+                            <div><strong>Sériový kód:</strong> ${serial}</div>
+                            <div><strong>Tracking zásilky:</strong> ${tracking}</div>
+                            <div><strong>Ověření pravosti:</strong> Zadej kód na webu edice</div>
+                        </div>
+                        <div class="cb-sign">Podpis tvůrce: ______________________</div>
+                    </div>
+                </div>
+            `;
+
+            const envelopeHtml = `
+                <div class="section-title">2. POZADÍ & PRŮVODNÍ VLOŽKA DO OBÁLKY DL / C6 (Vystřihnout po přerušované čáře)</div>
+                <div class="insert-sheet">
+                    <div class="ins-left">
+                        <div class="ins-badge">🪐 DĚKUJI ZA PODPORU KANÁLU CESTY KOSMEM</div>
+                        <h3>Ahoj ${owner}!</h3>
+                        <p>Právě držíš v ruce kousek vesmíru z limitované série <strong>Saturn #01</strong>. Každý kus prošel 3D tiskem a ruční kontrolou.</p>
+                        <div class="ins-code">Tvůj sledovací kód: <strong>${tracking}</strong><br>Kód kartičky: <strong>${serial}</strong></div>
+                        <div class="ins-addr"><strong>Adresát na obálku:</strong><br>${address}</div>
+                    </div>
+                    <div class="ins-right">
+                        <div class="mount-zone">
+                            <span>ZDE PŘIPEVNIT PŘÍVĚSEK</span>
+                            <small>(proužek lepicí pásky přes kroužek)</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const win = window.open("", "_blank");
+            win.document.write(`
+                <!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><title>Tiskový arch - ${serial}</title>
+                <style>
+                    @page { size: A4 portrait; margin: 12mm; }
+                    body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 0; }
+                    .section-title { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #475569; margin: 10px 0 6px; letter-spacing: 0.5px; }
+                    .card-pair { display: flex; gap: 4mm; margin-bottom: 12mm; }
+                    .card-front, .card-back { width: 92mm; height: 132mm; border: 1.5px dashed #64748b; border-radius: 6px; padding: 7mm; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+                    .card-front { background: linear-gradient(155deg, #0b1126 0%, #172349 100%); color: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                    .cf-top { display: flex; justify-content: space-between; font-family: monospace; font-size: 9px; color: #f5b841; font-weight: bold; }
+                    .cf-planet { font-size: 54px; text-align: center; margin: 4mm 0; }
+                    .cf-title { font-size: 24px; font-weight: 800; text-align: center; letter-spacing: 2px; color: #fde09b; }
+                    .cf-sub { font-size: 10px; text-align: center; color: #cbd5e1; margin-bottom: 4mm; }
+                    .cf-stats { display: flex; justify-content: space-between; background: rgba(255,255,255,0.08); padding: 3mm; border-radius: 4px; font-size: 9px; text-align: center; }
+                    .cf-stats small { display: block; color: #94a3b8; font-size: 7px; }
+                    .cf-owner { font-size: 11px; border-top: 1px solid rgba(245,184,65,0.4); padding-top: 3mm; }
+                    .card-back { background: #ffffff; color: #0f172a; font-size: 10px; line-height: 1.45; }
+                    .cb-header { font-weight: 800; font-size: 10px; border-bottom: 2px solid #0f172a; padding-bottom: 2mm; }
+                    .cb-box { background: #f1f5f9; padding: 3mm; border-radius: 4px; font-family: monospace; font-size: 9px; line-height: 1.6; }
+                    .cb-sign { font-size: 10px; padding-top: 4mm; }
+                    .insert-sheet { width: 185mm; height: 98mm; border: 1.5px dashed #475569; border-radius: 6px; display: flex; overflow: hidden; background: linear-gradient(135deg, #090f21 0%, #162247 100%); color: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                    .ins-left { width: 62%; padding: 7mm; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+                    .ins-badge { font-size: 9px; font-family: monospace; color: #f5b841; font-weight: bold; }
+                    .ins-left h3 { margin: 2mm 0; font-size: 18px; color: #ffffff; }
+                    .ins-left p { margin: 0; font-size: 10px; color: #cbd5e1; line-height: 1.4; }
+                    .ins-code { background: rgba(255,255,255,0.08); padding: 2.5mm 3mm; border-radius: 4px; font-family: monospace; font-size: 9px; color: #fde09b; }
+                    .ins-addr { font-size: 9px; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 2mm; }
+                    .ins-right { width: 38%; border-left: 1px dashed rgba(245,184,65,0.4); display: flex; align-items: center; justify-content: center; padding: 5mm; box-sizing: border-box; }
+                    .mount-zone { width: 100%; height: 100%; border: 1.5px dashed #f5b841; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fde09b; font-size: 10px; font-weight: bold; padding: 3mm; }
+                    .mount-zone small { font-weight: normal; font-size: 8px; color: #cbd5e1; margin-top: 2mm; }
+                </style></head><body onload="window.print()">
+                    ${mode === "card" ? cardHtml : (mode === "envelope" ? envelopeHtml : cardHtml + envelopeHtml)}
+                </body></html>
+            `);
+            win.document.close();
+        }
+
+        renderRulerSvgTicks();
+        renderSlots();
+        renderPoll();
+        renderFaqAccordion();
+        updatePricingUI();
+    </script>
+</body>
+</html>
