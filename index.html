@@ -797,6 +797,45 @@
                 </div>
             </div>
 
+            <!-- Počítadlo prokliků a návštěvnosti v Admin menu -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-cyan-300">📊 Počítadlo prokliků a návštěvnosti webu</h3>
+                        <p class="text-xs text-slate-400">Přehled zobrazení stránky a prokliků na objednávkový formulář, sledování zásilky i interaktivní pravítko (synchronizováno s cloudem).</p>
+                    </div>
+                    <button type="button" onclick="resetClickStats()" class="bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                        🔄 Vynulovat počítadlo
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <div class="bg-space-950/80 border border-cyan-500/25 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-slate-400">👁️ Zobrazení webu</div>
+                        <div id="statPageViews" class="font-mono text-2xl font-bold text-white mt-1">0</div>
+                    </div>
+                    <div class="bg-space-950/80 border border-saturn-gold/25 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-slate-400">🖱️ Celkem prokliků</div>
+                        <div id="statTotalClicks" class="font-mono text-2xl font-bold text-saturn-gold mt-1">0</div>
+                    </div>
+                    <div class="bg-space-950/80 border border-emerald-500/25 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-slate-400">🪐 Tlačítka Objednat / Sloty</div>
+                        <div id="statOrderCtaClicks" class="font-mono text-2xl font-bold text-emerald-300 mt-1">0</div>
+                    </div>
+                    <div class="bg-space-950/80 border border-indigo-500/25 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-slate-400">📏 Interakce s pravítkem</div>
+                        <div id="statRulerClicks" class="font-mono text-2xl font-bold text-indigo-300 mt-1">0</div>
+                    </div>
+                    <div class="bg-space-950/80 border border-sky-500/25 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-slate-400">📦 Hledání zásilky / karty</div>
+                        <div id="statTrackingClicks" class="font-mono text-2xl font-bold text-sky-300 mt-1">0</div>
+                    </div>
+                    <div class="bg-space-950/80 border border-amber-500/25 rounded-2xl p-3.5">
+                        <div class="text-[11px] text-slate-400">🚀 Odeslané objednávky</div>
+                        <div id="statSubmittedOrders" class="font-mono text-2xl font-bold text-amber-300 mt-1">0</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- 0. Příchozí objednávky od fanoušků z webu -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
@@ -916,11 +955,11 @@
                         </div>
                         <div class="sm:col-span-4 flex flex-wrap items-center gap-3 pt-3 sm:pt-4">
                             <label class="flex items-center gap-1.5 text-xs text-indigo-200 cursor-pointer">
-                                <input type="checkbox" id="adminWinnerHasRuler" class="w-4 h-4 rounded border-white/20 text-saturn-gold">
+                                <input type="checkbox" id="adminWinnerHasRuler" onchange="renderAdminMultiPrintRecipients()" class="w-4 h-4 rounded border-white/20 text-saturn-gold">
                                 <span>📏 + Pravítko</span>
                             </label>
                             <label class="flex items-center gap-1.5 text-xs text-emerald-200 cursor-pointer">
-                                <input type="checkbox" id="adminWinnerHasBookmark" class="w-4 h-4 rounded border-white/20 text-saturn-gold">
+                                <input type="checkbox" id="adminWinnerHasBookmark" onchange="renderAdminMultiPrintRecipients()" class="w-4 h-4 rounded border-white/20 text-saturn-gold">
                                 <span>🔖 + Záložka</span>
                             </label>
                             <button type="button" onclick="printWinnerEnvelope()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
@@ -931,19 +970,19 @@
                 </div>
             </div>
 
-            <!-- 2. Správa 5 komunitních slotů + Stav platby + Rychlý posun fáze -->
+            <!-- 2. Správa 5 komunitních slotů -->
             <div class="space-y-3">
-                <h3 class="font-display text-lg font-bold text-white">🪐 Komunitní sloty (#1/5 až #5/5) • Stav platby • Rychlý posun fáze</h3>
-                <p class="text-xs text-slate-400">Veřejně se na webu zobrazuje pouze stav <em>Volné</em> nebo <em>Rezervováno</em>. Stav platby (<em>Čeká na platbu</em> / <em>Zaplaceno</em>), posun fáze (<code>1 → 2 → 3 → 4</code>) i návrh volného kódu fungují okamžitě.</p>
+                <h3 class="font-display text-lg font-bold text-white">🪐 Komunitní sloty (#1/5 až #5/5) + Platby + Doplňky</h3>
+                <p class="text-xs text-slate-400">Veřejně se na webu zobrazuje pouze stav <em>Volné</em> nebo <em>Rezervováno</em>. Jméno, stav platby, adresa, pravítko (+15 Kč), záložka (+5 Kč), fáze tisku a poznámka jsou viditelné jen po zadání tracking kódu nebo v administraci.</p>
                 <div id="adminSlotsList" class="space-y-3"></div>
             </div>
 
-            <!-- 3. Správa samostatných objednávek 15cm pravítka + Stav platby + Rychlý posun fáze -->
+            <!-- 3. Správa samostatných objednávek 15cm pravítka (46 Kč) -->
             <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="font-display text-lg font-bold text-emerald-300">📏 Samostatné objednávky 15cm 3D pravítka (46 Kč / 51 Kč se záložkou) • Stav platby</h3>
-                        <p class="text-xs text-slate-400">Evidence zájemců, kteří si objednali samotné pravítko (a případně záložku) mimo 5 slotů přívěsku Saturn. Nový řádek automaticky navrhne další volný kód.</p>
+                        <h3 class="font-display text-lg font-bold text-emerald-300">📏 Samostatné objednávky 15cm 3D pravítka (46 Kč / 51 Kč se záložkou)</h3>
+                        <p class="text-xs text-slate-400">Evidence zájemců, kteří si objednali samotné pravítko (a případně záložku) mimo 5 slotů přívěsku Saturn.</p>
                     </div>
                     <button type="button" onclick="addStandaloneRulerOrderRow()" class="bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
                         + Přidat objednávku pravítka
@@ -952,22 +991,24 @@
                 <div id="adminRulerOrdersList" class="space-y-2.5"></div>
             </div>
 
-            <!-- 4. Tiskový generátor -->
+            <!-- 4. Tiskový generátor (1 položka) -->
             <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h3 class="font-display text-lg font-bold text-indigo-300">🖨️ Tiskový generátor: Sběratelská kartička & Pozadí / vložka do obálky</h3>
                         <p class="text-xs text-slate-400">Vygeneruje tiskový arch A4 s přední a zadní stranou sběratelské kartičky (A6) a oboustranným pozadím / průvodní vložkou do obálky DL/C6.</p>
                     </div>
-                    <select id="printPresetSelect" onchange="fillPrintGeneratorFromPreset()" class="bg-space-900 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white">
-                        <option value="custom">Vlastní zadání / náhled</option>
-                        <option value="winner">Načíst z: Výherce 1/1</option>
-                        <option value="slot-1">Načíst z: Slot #1/5</option>
-                        <option value="slot-2">Načíst z: Slot #2/5</option>
-                        <option value="slot-3">Načíst z: Slot #3/5</option>
-                        <option value="slot-4">Načíst z: Slot #4/5</option>
-                        <option value="slot-5">Načíst z: Slot #5/5</option>
-                    </select>
+                    <div class="flex flex-wrap gap-2">
+                        <select id="printPresetSelect" onchange="fillPrintGeneratorFromPreset()" class="bg-space-900 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white">
+                            <option value="custom">Vlastní zadání / náhled</option>
+                            <option value="winner">Načíst z: Výherce 1/1</option>
+                            <option value="slot-1">Načíst z: Slot #1/5</option>
+                            <option value="slot-2">Načíst z: Slot #2/5</option>
+                            <option value="slot-3">Načíst z: Slot #3/5</option>
+                            <option value="slot-4">Načíst z: Slot #4/5</option>
+                            <option value="slot-5">Načíst z: Slot #5/5</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="bg-space-950/70 p-4 rounded-2xl border border-indigo-500/25 space-y-4">
@@ -1002,111 +1043,102 @@
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <!-- Tiskový arch pro více předmětů (A4) přímo v Admin panelu -->
-                <div class="bg-space-950/85 p-4 sm:p-5 rounded-2xl border border-saturn-gold/35 space-y-4 mt-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                        <div>
-                            <span class="text-[11px] font-mono uppercase tracking-wider text-saturn-gold">Hromadný tisk více položek na A4</span>
-                            <h4 class="font-display text-base sm:text-lg font-bold text-white">📚 Tiskový arch pro více předmětů (A4)</h4>
-                            <p class="text-xs text-slate-400 mt-0.5">Označ více příjemců najednou, nastav počet kopií jednotlivých předmětů a otevři připravený tiskový arch A4.</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="selectActiveMultiPrintRecipients()" class="bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                                Vybrat všechny aktivní
-                            </button>
-                            <button type="button" onclick="clearMultiPrintRecipients()" class="bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                                Zrušit výběr
-                            </button>
-                        </div>
+            <!-- 4B. Tiskový arch pro více předmětů (A4) -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-amber-300">📑 Tiskový arch pro více předmětů (A4)</h3>
+                        <p class="text-xs text-slate-400">Vyber více příjemců najednou a nastav počet kopií každého typu předmětu, který se vysází na jeden společný tiskový arch A4.</p>
                     </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="selectActiveMultiPrintRecipients()" class="bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                            Vybrat rezervované
+                        </button>
+                        <button type="button" onclick="clearMultiPrintRecipients()" class="bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                            Zrušit výběr
+                        </button>
+                    </div>
+                </div>
 
-                    <!-- Počet kopií každého typu předmětu -->
-                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="bg-space-900/90 border border-white/10 rounded-xl p-3">
-                            <label class="block text-[11px] font-semibold text-white mb-1">🪪 Kartičky A6 (přední + zadní)</label>
-                            <p class="text-[10px] text-slate-400 mb-1.5">Počet kopií na vybraného příjemce:</p>
-                            <select id="multiQtyCard" class="w-full bg-space-950 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-saturn-gold">
-                                <option value="0">0× (vynechat)</option>
-                                <option value="1" selected>1× kopie</option>
-                                <option value="2">2× kopie</option>
-                                <option value="3">3× kopie</option>
-                                <option value="4">4× kopie</option>
+                <div class="bg-space-950/70 p-4 rounded-2xl border border-amber-500/25 space-y-4">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">🪪 Kartička A6 (přední + zadní)</label>
+                            <select id="multiQtyCard" onchange="updateMultiPrintSummaryHint()" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white">
+                                <option value="0">0× (netisknout)</option>
+                                <option value="1" selected>1× na příjemce</option>
+                                <option value="2">2× na příjemce</option>
+                                <option value="3">3× na příjemce</option>
                             </select>
                         </div>
-                        <div class="bg-space-900/90 border border-white/10 rounded-xl p-3">
-                            <label class="block text-[11px] font-semibold text-white mb-1">📄 Vložky do obálky (DL / C6)</label>
-                            <p class="text-[10px] text-slate-400 mb-1.5">Počet kopií na vybraného příjemce:</p>
-                            <select id="multiQtyInsert" class="w-full bg-space-950 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-indigo-300">
-                                <option value="0">0× (vynechat)</option>
-                                <option value="1" selected>1× kopie</option>
-                                <option value="2">2× kopie</option>
-                                <option value="3">3× kopie</option>
-                                <option value="4">4× kopie</option>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">📄 Vložka do obálky DL / C6</label>
+                            <select id="multiQtyInsert" onchange="updateMultiPrintSummaryHint()" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white">
+                                <option value="0">0× (netisknout)</option>
+                                <option value="1" selected>1× na příjemce</option>
+                                <option value="2">2× na příjemce</option>
+                                <option value="3">3× na příjemce</option>
                             </select>
                         </div>
-                        <div class="bg-space-900/90 border border-white/10 rounded-xl p-3">
-                            <label class="block text-[11px] font-semibold text-white mb-1">✉️ Adresní štítky obálek</label>
-                            <p class="text-[10px] text-slate-400 mb-1.5">Počet kopií na vybraného příjemce:</p>
-                            <select id="multiQtyEnvelope" class="w-full bg-space-950 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-sky-300">
-                                <option value="0">0× (vynechat)</option>
-                                <option value="1" selected>1× kopie</option>
-                                <option value="2">2× kopie</option>
-                                <option value="3">3× kopie</option>
-                                <option value="4">4× kopie</option>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">✉️ Štítek obálky s adresou</label>
+                            <select id="multiQtyEnvelope" onchange="updateMultiPrintSummaryHint()" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white">
+                                <option value="0">0× (netisknout)</option>
+                                <option value="1" selected>1× na příjemce</option>
+                                <option value="2">2× na příjemce</option>
+                                <option value="3">3× na příjemce</option>
                             </select>
                         </div>
-                        <div class="bg-space-900/90 border border-white/10 rounded-xl p-3">
-                            <label class="block text-[11px] font-semibold text-emerald-300 mb-1">📦 Kontrolní karty & doplňky</label>
-                            <p class="text-[10px] text-slate-400 mb-1.5">Počet sad (pravítko / záložka / klip):</p>
-                            <select id="multiQtyAddons" class="w-full bg-space-950 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-emerald-300">
-                                <option value="0">0× (vynechat)</option>
-                                <option value="1" selected>1× sada</option>
-                                <option value="2">2× sady</option>
-                                <option value="3">3× sady</option>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">📦 Kontrolní karta doplňků</label>
+                            <select id="multiQtyAddons" onchange="updateMultiPrintSummaryHint()" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white">
+                                <option value="0">0× (netisknout)</option>
+                                <option value="1" selected>1× na příjemce</option>
+                                <option value="2">2× na příjemce</option>
+                                <option value="3">3× na příjemce</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Volitelná vlastní položka / extra kopie navíc -->
-                    <div class="grid sm:grid-cols-3 gap-3 bg-space-900/60 border border-white/10 rounded-xl p-3">
-                        <div>
-                            <label class="block text-[10px] text-slate-400 mb-1">Volitelný vlastní předmět / poznámka</label>
-                            <input type="text" id="multiCustomItemTitle" placeholder="Např. Klip Oběžná dráha / 2× Saturn" class="w-full bg-space-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] text-slate-400 mb-1">Extra kopie tohoto předmětu na arch</label>
-                            <select id="multiCustomItemQty" class="w-full bg-space-950 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white">
-                                <option value="0" selected>0× extra</option>
-                                <option value="1">1× extra</option>
-                                <option value="2">2× extra</option>
-                                <option value="3">3× extra</option>
-                                <option value="4">4× extra</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[10px] text-slate-400 mb-1">Násobek všech vybraných sad</label>
-                            <select id="multiBatchMultiplier" class="w-full bg-space-950 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-saturn-gold">
-                                <option value="1" selected>1× (základní výběr)</option>
-                                <option value="2">2× (dvojitá dávka)</option>
-                                <option value="3">3× (trojitá dávka)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Výběr více příjemců najednou -->
                     <div class="space-y-2">
-                        <div class="flex items-center justify-between text-[11px] text-slate-300">
-                            <span>Vyber příjemce (Výherce 1/1, Sloty #1/5–#5/5, objednávky pravítek):</span>
-                            <span id="multiPrintSelectedCounter" class="font-mono text-saturn-gold font-bold">Vybráno: 0</span>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] text-slate-300 font-semibold">Vyber příjemce na arch A4:</span>
+                            <span id="multiPrintSelectedCounter" class="font-mono text-[11px] text-saturn-gold">Vybráno: 0</span>
                         </div>
                         <div id="adminMultiPrintRecipientsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                        <span id="multiPrintSummaryHint" class="text-xs text-slate-400">Připraveno k otevření tiskového archu A4.</span>
-                        <button type="button" onclick="openMultiItemPrintSheet()" class="bg-gradient-to-r from-saturn-gold to-saturn-amber hover:brightness-110 text-space-950 font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-lg">
-                            🖨️ Otevřít tiskový arch A4 (Více předmětů)
+                    <div class="grid sm:grid-cols-3 gap-3 pt-1">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Násobič celé dávky</label>
+                            <select id="multiBatchMultiplier" onchange="updateMultiPrintSummaryHint()" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white">
+                                <option value="1" selected>1× dávka</option>
+                                <option value="2">2× dávka</option>
+                                <option value="3">3× dávka</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Extra štítek / předmět navíc (název)</label>
+                            <input type="text" id="multiCustomItemTitle" placeholder="Např. 15cm 3D pravítko + záložka" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Počet kopií extra položky</label>
+                            <select id="multiCustomItemQty" onchange="updateMultiPrintSummaryHint()" class="w-full bg-space-900 border border-white/15 rounded-lg px-2.5 py-1.5 font-mono text-xs text-white">
+                                <option value="0" selected>0× (žádná)</option>
+                                <option value="1">1× kopie</option>
+                                <option value="2">2× kopie</option>
+                                <option value="3">3× kopie</option>
+                                <option value="4">4× kopie</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <span id="multiPrintSummaryHint" class="text-xs text-slate-400 font-mono">Celkem položek na archu A4: 0</span>
+                        <button type="button" onclick="openMultiItemPrintSheet()" class="bg-saturn-gold hover:bg-amber-400 text-space-950 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-md">
+                            🖨️ Otevřít a vytisknout arch A4 (více předmětů)
                         </button>
                     </div>
                 </div>
@@ -1143,10 +1175,10 @@
         const STORAGE_KEY = "cesty_kosmem_saturn_edice_01_v9";
 
         const STAGE_LABELS = {
-            1: "Rezervováno (čeká na tisk)",
-            2: "3D tisk a kontrola kvality",
-            3: "Zabaleno v obálce s kartičkou",
-            4: "Odesláno na poštu"
+            1: "Rezervováno — slot potvrzen, čeká na 3D tisk",
+            2: "3D Tisk — tiskne se a prochází kontrolou",
+            3: "Zabaleno — připraveno v obálce se sběratelskou kartou",
+            4: "Odesláno — podáno na poštu, na cestě k tobě"
         };
 
         const DEFAULT_DATA = {
@@ -1171,6 +1203,14 @@
             ],
             incomingOrders: [],
             rulerOrders: [],
+            analytics: {
+                pageViews: 0,
+                totalClicks: 0,
+                orderCtaClicks: 0,
+                rulerClicks: 0,
+                trackingClicks: 0,
+                submittedOrders: 0
+            },
             poll: {
                 options: [
                     { id: "mars", name: "Mars (Rudá planeta)", emoji: "🔴", votes: 0 },
@@ -1186,7 +1226,7 @@
                 },
                 {
                     q: "Jak probíhá platba a ochrana osobních údajů?",
-                    a: "Objednávku vždy odesílá rodič nebo zákonný zástupce a platba probíhá po domluvě převodem/QR na účet. Adresa slouží výhradně k nadepsání obálky a po odeslání zásilky se nikde nezveřejňuje. Na webu jsou veřejně vidět pouze stavy slotů (Volné / Rezervováno)."
+                    a: "Objednávku vždy odesílá rodič nebo zákonný zástupce. Adresa slouží výhradně k nadepsání obálky a po odeslání zásilky se nikde nezveřejňuje. Na webu jsou veřejně vidět pouze stavy slotů (Volné / Rezervováno)."
                 },
                 {
                     q: "Z jakého materiálu je přívěsek, pravítko a záložka vyrobeny?",
@@ -1207,21 +1247,19 @@
         let currentOrderMode = "pendant";
         let toastTimer = null;
 
-        // Jemný informační banner místo alert()
         function showToast(msg) {
-            const el = document.getElementById("toastBanner");
-            const txt = document.getElementById("toastBannerMessage");
-            if (!el || !txt) return;
-            txt.textContent = msg;
-            el.classList.remove("hidden");
+            const banner = document.getElementById("toastBanner");
+            const msgEl = document.getElementById("toastBannerMessage");
+            if (!banner || !msgEl) return;
+            msgEl.textContent = msg;
+            banner.classList.remove("hidden");
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.add("hidden");
-            }, 4200);
+            toastTimer = setTimeout(hideToast, 4000);
         }
 
         function hideToast() {
-            document.getElementById("toastBanner")?.classList.add("hidden");
+            const banner = document.getElementById("toastBanner");
+            if (banner) banner.classList.add("hidden");
         }
 
         function normalizeAppData(rawObj) {
@@ -1234,16 +1272,11 @@
                 ...rawObj,
                 winner: { ...base.winner, ...(rawObj.winner || {}) },
                 slots: Array.isArray(rawObj.slots) && rawObj.slots.length === 5
-                    ? rawObj.slots.map((s, idx) => ({
-                        paymentStatus: "unpaid",
-                        ...base.slots[idx],
-                        ...s
-                    }))
+                    ? rawObj.slots.map((s, idx) => ({ ...base.slots[idx], ...s }))
                     : base.slots,
                 incomingOrders: Array.isArray(rawObj.incomingOrders) ? rawObj.incomingOrders : [],
-                rulerOrders: Array.isArray(rawObj.rulerOrders)
-                    ? rawObj.rulerOrders.map(r => ({ paymentStatus: "unpaid", ...r }))
-                    : [],
+                rulerOrders: Array.isArray(rawObj.rulerOrders) ? rawObj.rulerOrders : [],
+                analytics: { ...base.analytics, ...(rawObj.analytics || {}) },
                 poll: {
                     options: Array.isArray(rawObj.poll?.options) ? rawObj.poll.options : base.poll.options
                 },
@@ -1260,10 +1293,10 @@
             }
         }
 
-        async function syncFromCloud(showNotification = false) {
+        async function syncFromCloud(notify = false) {
             try {
                 const res = await fetch(`${CLOUD_URL}?t=${Date.now()}`, { cache: "no-store" });
-                if (!res.ok) throw new Error("Chyba načtení z cloudu");
+                if (!res.ok) throw new Error("Chyba načtení");
                 const cloudJson = await res.json();
 
                 if (!cloudJson || Object.keys(cloudJson).length === 0) {
@@ -1276,12 +1309,13 @@
                 renderSlots();
                 renderPoll();
                 renderFaqAccordion();
-                if (!document.getElementById("adminDashboardModal").classList.contains("hidden")) {
+                if (!document.getElementById("adminDashboardModal")?.classList.contains("hidden")) {
                     renderAdminIncomingOrdersList();
+                    renderAdminClickStats();
                 }
-                if (showNotification) showToast("Data byla aktualizována z cloudu.");
+                if (notify) showToast("Data byla aktualizována z cloudu.");
             } catch (e) {
-                if (showNotification) showToast("Nepodařilo se spojit s cloudem, zobrazuji lokální data.");
+                console.warn("Cloud sync fallback:", e);
             }
         }
 
@@ -1296,107 +1330,7 @@
             return true;
         }
 
-        // --- Automatický návrh dalšího volného sledovacího kódu ---
-        function collectAllUsedTrackingCodes(excludeInputs = []) {
-            const set = new Set();
-            const addCode = (c) => {
-                if (!c) return;
-                const clean = String(c).trim().toUpperCase();
-                if (clean) set.add(clean);
-            };
-
-            const winInput = document.getElementById("adminWinnerTracking");
-            addCode(winInput ? winInput.value : appData.winner?.trackingCode);
-
-            appData.slots.forEach((slot, idx) => {
-                const el = document.getElementById(`admSlotTrk_${idx}`);
-                addCode(el ? el.value : slot.trackingCode);
-            });
-
-            (appData.rulerOrders || []).forEach((ord, idx) => {
-                const el = document.getElementById(`admRulerTrk_${idx}`);
-                addCode(el ? el.value : ord.trackingCode);
-            });
-
-            excludeInputs.forEach(el => {
-                if (el && el.value) set.delete(el.value.trim().toUpperCase());
-            });
-
-            return set;
-        }
-
-        function suggestNextTrackingCode(prefix = "CK-SAT-", startNum = 101, padWidth = 3, excludeEl = null) {
-            const used = collectAllUsedTrackingCodes(excludeEl ? [excludeEl] : []);
-            let candidateNum = startNum;
-            while (candidateNum < 9999) {
-                const numStr = String(candidateNum).padStart(padWidth, "0");
-                const candidate = `${prefix}${numStr}`.toUpperCase();
-                if (!used.has(candidate)) {
-                    return candidate;
-                }
-                candidateNum++;
-            }
-            return `${prefix}${Date.now().toString().slice(-3)}`;
-        }
-
-        function suggestTrackingForWinner() {
-            const input = document.getElementById("adminWinnerTracking");
-            if (!input) return;
-            input.value = suggestNextTrackingCode("CK-SAT-WIN", 1, 1, input);
-            showToast(`Navržen kód: ${input.value}`);
-        }
-
-        function suggestTrackingForSlot(idx) {
-            const input = document.getElementById(`admSlotTrk_${idx}`);
-            if (!input) return;
-            input.value = suggestNextTrackingCode("CK-SAT-", 101, 3, input);
-            showToast(`Navržen kód pro slot #${idx + 1}/5: ${input.value}`);
-        }
-
-        function suggestTrackingForRulerRow(idx) {
-            const input = document.getElementById(`admRulerTrk_${idx}`);
-            if (!input) return;
-            input.value = suggestNextTrackingCode("CK-PRAV-", 1, 2, input);
-            showToast(`Navržen kód pro pravítko #${idx + 1}: ${input.value}`);
-        }
-
-        // --- Rychlý posun fáze (1 → 2 → 3 → 4) ---
-        function advanceStageValue(currentVal) {
-            const n = Number(currentVal) || 1;
-            return n >= 4 ? 1 : n + 1;
-        }
-
-        function advanceWinnerStage() {
-            const sel = document.getElementById("adminWinnerStage");
-            if (!sel) return;
-            const next = advanceStageValue(sel.value);
-            sel.value = String(next);
-            const noteEl = document.getElementById("adminWinnerTrkNote");
-            if (noteEl && STAGE_LABELS[next]) noteEl.value = STAGE_LABELS[next];
-            showToast(`Fáze výherce posunuta na ${next}/4 (${STAGE_LABELS[next]}).`);
-        }
-
-        function advanceSlotStage(idx) {
-            const sel = document.getElementById(`admSlotStage_${idx}`);
-            if (!sel) return;
-            const next = advanceStageValue(sel.value);
-            sel.value = String(next);
-            const noteEl = document.getElementById(`admSlotNote_${idx}`);
-            if (noteEl && STAGE_LABELS[next]) noteEl.value = STAGE_LABELS[next];
-            showToast(`Fáze slotu #${idx + 1}/5 posunuta na ${next}/4.`);
-        }
-
-        function advanceRulerStage(idx) {
-            const sel = document.getElementById(`admRulerStage_${idx}`);
-            if (!sel) return;
-            const next = advanceStageValue(sel.value);
-            sel.value = String(next);
-            const noteEl = document.getElementById(`admRulerNote_${idx}`);
-            if (noteEl && STAGE_LABELS[next]) noteEl.value = STAGE_LABELS[next];
-            showToast(`Fáze pravítka #${idx + 1} posunuta na ${next}/4.`);
-        }
-
-        // --- Cenová kalkulačka ---
+        // --- Cenová kalkulačka & volba položek ---
         function getCurrentOrderPricing() {
             const hasBookmark = document.getElementById("addBookmarkCheckbox")?.checked || false;
             const bookmarkCost = hasBookmark ? 5 : 0;
@@ -1459,17 +1393,17 @@
             const addRulerCheckbox = document.getElementById("addRulerCheckbox");
 
             if (mode === "ruler_only") {
-                slotSelectWrapper.classList.add("hidden");
-                rulerOnlyInfoWrapper.classList.remove("hidden");
-                rulerCheckboxBox.classList.add("hidden");
-                addRulerCheckbox.checked = false;
+                slotSelectWrapper?.classList.add("hidden");
+                rulerOnlyInfoWrapper?.classList.remove("hidden");
+                rulerCheckboxBox?.classList.add("hidden");
+                if (addRulerCheckbox) addRulerCheckbox.checked = false;
                 document.getElementById("formMainTitle").textContent = "Objednávka 15cm 3D pravítka Cesty Kosmem";
                 document.getElementById("formSubtitle").textContent = "Samostatné dvoubarevné 3D pravítko (0–15 cm + měřítko planet) bez nutnosti volného slotu přívěsku. Cena 46 Kč (nebo 51 Kč se záložkou) pokrývá známku a filament.";
             } else {
-                slotSelectWrapper.classList.remove("hidden");
-                rulerOnlyInfoWrapper.classList.add("hidden");
-                rulerCheckboxBox.classList.remove("hidden");
-                addRulerCheckbox.checked = (mode === "bundle");
+                slotSelectWrapper?.classList.remove("hidden");
+                rulerOnlyInfoWrapper?.classList.add("hidden");
+                rulerCheckboxBox?.classList.remove("hidden");
+                if (addRulerCheckbox) addRulerCheckbox.checked = (mode === "bundle");
                 document.getElementById("formMainTitle").textContent = "Objednat z komunitní série";
                 document.getElementById("formSubtitle").textContent = "Vyplň údaje společně s rodičem a odešli přímo přes formulář. Objednávka se mi hned uloží a ozvu se na e-mail rodiče s potvrzením a tracking kódem.";
             }
@@ -1479,12 +1413,12 @@
         }
 
         function toggleRulerAddon() {
-            const isChecked = document.getElementById("addRulerCheckbox").checked;
+            const isChecked = document.getElementById("addRulerCheckbox")?.checked || false;
             setOrderMode(isChecked ? "bundle" : "pendant");
         }
 
         function toggleBookmarkAddon() {
-            const isChecked = document.getElementById("addBookmarkCheckbox").checked;
+            const isChecked = document.getElementById("addBookmarkCheckbox")?.checked || false;
             const previewBtn = document.getElementById("previewSelectBookmarkBtn");
             if (previewBtn) {
                 previewBtn.textContent = isChecked
@@ -1498,10 +1432,15 @@
         function updatePricingUI() {
             const p = getCurrentOrderPricing();
 
-            document.getElementById("rulerAddonPriceTag").textContent = `Celkem ${p.total} Kč`;
-            document.getElementById("bookmarkAddonPriceTag").textContent = p.hasBookmark ? `Přidáno (+5 Kč)` : `+5 Kč`;
-            document.getElementById("consentPriceText").textContent = `${p.total} Kč`;
-            document.getElementById("submitReservationBtn").textContent = `🚀 Odeslat objednávku (${p.total} Kč)`;
+            const rulerAddonPriceTag = document.getElementById("rulerAddonPriceTag");
+            const bookmarkAddonPriceTag = document.getElementById("bookmarkAddonPriceTag");
+            const consentPriceText = document.getElementById("consentPriceText");
+            const submitReservationBtn = document.getElementById("submitReservationBtn");
+
+            if (rulerAddonPriceTag) rulerAddonPriceTag.textContent = `Celkem ${p.total} Kč`;
+            if (bookmarkAddonPriceTag) bookmarkAddonPriceTag.textContent = p.hasBookmark ? `Přidáno (+5 Kč)` : `+5 Kč`;
+            if (consentPriceText) consentPriceText.textContent = `${p.total} Kč`;
+            if (submitReservationBtn) submitReservationBtn.textContent = `🚀 Odeslat objednávku (${p.total} Kč)`;
 
             const previewBtn = document.getElementById("previewSelectRulerBtn");
             if (previewBtn) {
@@ -1525,63 +1464,71 @@
             const rulPct = ((p.ruler / p.total) * 100).toFixed(1).replace(".", ",");
             const bmkPct = ((p.bookmark / p.total) * 100).toFixed(1).replace(".", ",");
 
-            titleEl.textContent = `📊 Kam jde každá koruna ze ${p.total} Kč?`;
-            barPostage.style.width = `${(p.postage / p.total) * 100}%`;
-            barPendant.style.width = `${(p.pendant / p.total) * 100}%`;
-            barRuler.style.width = `${(p.ruler / p.total) * 100}%`;
-            barBookmark.style.width = `${(p.bookmark / p.total) * 100}%`;
+            if (titleEl) titleEl.textContent = `📊 Kam jde každá koruna ze ${p.total} Kč?`;
+            if (barPostage) barPostage.style.width = `${(p.postage / p.total) * 100}%`;
+            if (barPendant) barPendant.style.width = `${(p.pendant / p.total) * 100}%`;
+            if (barRuler) barRuler.style.width = `${(p.ruler / p.total) * 100}%`;
+            if (barBookmark) barBookmark.style.width = `${(p.bookmark / p.total) * 100}%`;
 
-            document.getElementById("postagePctLabel").textContent = `${p.postage} Kč (${postPct} %)`;
+            const postagePctLabel = document.getElementById("postagePctLabel");
+            if (postagePctLabel) postagePctLabel.textContent = `${p.postage} Kč (${postPct} %)`;
 
             let visibleCardCount = 2;
 
             if (p.pendant > 0) {
-                pendantCostCard.classList.remove("hidden");
-                document.getElementById("pendantPctLabel").textContent = `${p.pendant} Kč (${pendPct} %)`;
+                pendantCostCard?.classList.remove("hidden");
+                const pendantPctLabel = document.getElementById("pendantPctLabel");
+                if (pendantPctLabel) pendantPctLabel.textContent = `${p.pendant} Kč (${pendPct} %)`;
                 visibleCardCount++;
             } else {
-                pendantCostCard.classList.add("hidden");
+                pendantCostCard?.classList.add("hidden");
             }
 
             if (p.ruler > 0) {
-                rulerCostCard.classList.remove("hidden");
-                document.getElementById("rulerPctLabel").textContent = `${p.mode === "ruler_only" ? "" : "+"}${p.ruler} Kč (${rulPct} %)`;
+                rulerCostCard?.classList.remove("hidden");
+                const rulerPctLabel = document.getElementById("rulerPctLabel");
+                if (rulerPctLabel) rulerPctLabel.textContent = `${p.mode === "ruler_only" ? "" : "+"}${p.ruler} Kč (${rulPct} %)`;
                 visibleCardCount++;
             } else {
-                rulerCostCard.classList.add("hidden");
+                rulerCostCard?.classList.add("hidden");
             }
 
             if (p.bookmark > 0) {
-                bookmarkCostCard.classList.remove("hidden");
-                document.getElementById("bookmarkPctLabel").textContent = `+${p.bookmark} Kč (${bmkPct} %)`;
+                bookmarkCostCard?.classList.remove("hidden");
+                const bookmarkPctLabel = document.getElementById("bookmarkPctLabel");
+                if (bookmarkPctLabel) bookmarkPctLabel.textContent = `+${p.bookmark} Kč (${bmkPct} %)`;
                 visibleCardCount++;
             } else {
-                bookmarkCostCard.classList.add("hidden");
+                bookmarkCostCard?.classList.add("hidden");
             }
 
-            cardsGrid.className = visibleCardCount >= 4
-                ? "grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm"
-                : "grid sm:grid-cols-3 gap-4 text-sm";
+            if (cardsGrid) {
+                cardsGrid.className = visibleCardCount >= 4
+                    ? "grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm"
+                    : "grid sm:grid-cols-3 gap-4 text-sm";
+            }
         }
 
         function selectRulerAddonFromPreview() {
             setOrderMode("bundle");
-            document.getElementById("rezervace").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("rezervace")?.scrollIntoView({ behavior: "smooth" });
         }
 
         function selectBookmarkAddonFromPreview() {
             const cb = document.getElementById("addBookmarkCheckbox");
-            cb.checked = true;
-            toggleBookmarkAddon();
-            document.getElementById("rezervace").scrollIntoView({ behavior: "smooth" });
+            if (cb) {
+                cb.checked = true;
+                toggleBookmarkAddon();
+            }
+            document.getElementById("rezervace")?.scrollIntoView({ behavior: "smooth" });
         }
 
         function selectStandaloneRulerOrder() {
             setOrderMode("ruler_only");
-            document.getElementById("rezervace").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("rezervace")?.scrollIntoView({ behavior: "smooth" });
         }
 
-        // --- SVG pravítko ---
+        // --- Interaktivní SVG 15cm pravítko ---
         function renderRulerSvgTicks() {
             const group = document.getElementById("rulerTicksGroup");
             if (!group) return;
@@ -1597,9 +1544,9 @@
                 const h = isCm ? 28 : (isHalf ? 19 : 11);
                 const w = isCm ? 2.4 : (isHalf ? 1.7 : 1.1);
 
-                svgContent += `<rect x="${x - w / 2}" y="8" width="${w}" height="${h}" fill="currentColor" />`;
+                svgContent += `<rect x="${x - w / 2}" y="8" width="${w}" height="${h}" fill="currentColor" class="ruler-accent" />`;
                 if (isCm) {
-                    svgContent += `<text x="${x}" y="51" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="13" font-weight="bold">${mm / 10}</text>`;
+                    svgContent += `<text x="${x}" y="51" text-anchor="middle" fill="currentColor" class="ruler-accent" font-family="JetBrains Mono, monospace" font-size="13" font-weight="bold">${mm / 10}</text>`;
                 }
             }
 
@@ -1612,14 +1559,14 @@
                 { mm: 143, code: "Sa", desc: "Saturn: ~1 430 mil. km od Slunce (14,3 cm v měřítku)" }
             ];
 
-            svgContent += `<text x="${startX + 215}" y="143" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" opacity="0.85">1 cm = 100 mil. km od Slunce</text>`;
+            svgContent += `<text x="${startX + 215}" y="143" fill="currentColor" class="ruler-accent" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" opacity="0.85">1 cm = 100 mil. km od Slunce</text>`;
 
             planets.forEach(p => {
                 const px = startX + p.mm * pxPerMm;
                 svgContent += `
                     <g onclick="showPlanetScaleInfo('${p.desc}')" class="cursor-pointer hover:opacity-80">
-                        <rect x="${px - 1.5}" y="141" width="3" height="16" fill="currentColor" />
-                        <text x="${px}" y="135" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">${p.code}</text>
+                        <rect x="${px - 1.5}" y="141" width="3" height="16" fill="currentColor" class="ruler-accent" />
+                        <text x="${px}" y="135" text-anchor="middle" fill="currentColor" class="ruler-accent" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">${p.code}</text>
                     </g>
                 `;
             });
@@ -1629,7 +1576,8 @@
         }
 
         function showPlanetScaleInfo(text) {
-            document.getElementById("planetScaleInfo").textContent = "🪐 " + text;
+            const infoEl = document.getElementById("planetScaleInfo");
+            if (infoEl) infoEl.textContent = "🪐 " + text;
         }
 
         function setRulerTheme(theme) {
@@ -1647,13 +1595,13 @@
             };
             const t = themes[theme] || themes.navy;
 
-            bodyRect.setAttribute("fill", t.bg);
-            bodyRect.setAttribute("stroke", t.accent);
-            saturnBody.setAttribute("fill", t.accent);
-            saturnRing.setAttribute("stroke", t.accent);
-            logoText.setAttribute("fill", t.accent);
-            ownerText.setAttribute("fill", t.owner);
-            ticksGroup.style.color = t.accent;
+            bodyRect?.setAttribute("fill", t.bg);
+            bodyRect?.setAttribute("stroke", t.accent);
+            saturnBody?.setAttribute("fill", t.accent);
+            saturnRing?.setAttribute("stroke", t.accent);
+            logoText?.setAttribute("fill", t.accent);
+            ownerText?.setAttribute("fill", t.owner);
+            if (ticksGroup) ticksGroup.style.color = t.accent;
 
             ["navy", "black", "purple"].forEach(k => {
                 const btn = document.getElementById(`theme${k.charAt(0).toUpperCase() + k.slice(1)}Btn`);
@@ -1663,6 +1611,193 @@
                 } else {
                     btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 transition";
                 }
+            });
+        }
+
+        // --- Pomocné funkce pro posun fáze a návrh sledovacích kódů v Adminu ---
+        function getAllExistingTrackingCodes() {
+            const codes = new Set();
+            const winTrk = document.getElementById("adminWinnerTracking")?.value || appData.winner.trackingCode;
+            if (winTrk) codes.add(winTrk.trim().toUpperCase());
+
+            appData.slots.forEach((slot, idx) => {
+                const el = document.getElementById(`admSlotTrk_${idx}`);
+                const c = el ? el.value : slot.trackingCode;
+                if (c) codes.add(c.trim().toUpperCase());
+            });
+
+            (appData.rulerOrders || []).forEach((ord, idx) => {
+                const el = document.getElementById(`admRulerTrk_${idx}`);
+                const c = el ? el.value : ord.trackingCode;
+                if (c) codes.add(c.trim().toUpperCase());
+            });
+            return codes;
+        }
+
+        function suggestNextTrackingCode(prefix = "CK-SAT-", startNum = 101, padLen = 3) {
+            const existing = getAllExistingTrackingCodes();
+            let n = startNum;
+            while (n < startNum + 999) {
+                const candidate = `${prefix}${String(n).padStart(padLen, "0")}`;
+                if (!existing.has(candidate)) return candidate;
+                n++;
+            }
+            return `${prefix}${Date.now().toString().slice(-4)}`;
+        }
+
+        function suggestTrackingForWinner() {
+            const input = document.getElementById("adminWinnerTracking");
+            if (!input) return;
+            const code = suggestNextTrackingCode("CK-SAT-WIN", 1, 1);
+            input.value = code;
+            showToast(`Navržen volný kód pro výherce: ${code}`);
+        }
+
+        function suggestTrackingForSlot(idx) {
+            const input = document.getElementById(`admSlotTrk_${idx}`);
+            if (!input) return;
+            const code = suggestNextTrackingCode("CK-SAT-", 101 + idx, 3);
+            input.value = code;
+            renderAdminMultiPrintRecipients();
+            showToast(`Navržen volný kód pro slot #${idx + 1}/5: ${code}`);
+        }
+
+        function suggestTrackingForRulerRow(idx) {
+            const input = document.getElementById(`admRulerTrk_${idx}`);
+            if (!input) return;
+            const code = suggestNextTrackingCode("CK-PRAV-", idx + 1, 2);
+            input.value = code;
+            renderAdminMultiPrintRecipients();
+            showToast(`Navržen volný kód pro pravítko #${idx + 1}: ${code}`);
+        }
+
+        function advanceWinnerStage() {
+            const stageSel = document.getElementById("adminWinnerStage");
+            const noteInput = document.getElementById("adminWinnerTrkNote");
+            if (!stageSel) return;
+            const current = Number(stageSel.value) || 1;
+            const next = current >= 4 ? 1 : current + 1;
+            stageSel.value = String(next);
+            if (noteInput) noteInput.value = `Výherní kus 1/1: ${STAGE_LABELS[next]}.`;
+            showToast(`Fáze výherce posunuta na ${next} (${STAGE_LABELS[next]}).`);
+        }
+
+        function advanceSlotStage(idx) {
+            const stageSel = document.getElementById(`admSlotStage_${idx}`);
+            const noteInput = document.getElementById(`admSlotNote_${idx}`);
+            if (!stageSel) return;
+            const current = Number(stageSel.value) || 1;
+            const next = current >= 4 ? 1 : current + 1;
+            stageSel.value = String(next);
+            if (noteInput) noteInput.value = `${STAGE_LABELS[next]}.`;
+            showToast(`Slot #${idx + 1}/5 posunut na fázi ${next} (${STAGE_LABELS[next]}).`);
+        }
+
+        function advanceRulerStage(idx) {
+            const stageSel = document.getElementById(`admRulerStage_${idx}`);
+            const noteInput = document.getElementById(`admRulerNote_${idx}`);
+            if (!stageSel) return;
+            const current = Number(stageSel.value) || 1;
+            const next = current >= 4 ? 1 : current + 1;
+            stageSel.value = String(next);
+            if (noteInput) noteInput.value = `15cm pravítko: ${STAGE_LABELS[next]}.`;
+            showToast(`Pravítko #${idx + 1} posunuto na fázi ${next} (${STAGE_LABELS[next]}).`);
+        }
+
+        // --- Počítadlo prokliků a návštěvnosti ---
+        let analyticsFlushTimer = null;
+
+        function scheduleAnalyticsFlush() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            clearTimeout(analyticsFlushTimer);
+            analyticsFlushTimer = setTimeout(async () => {
+                try {
+                    await pushToCloud(appData);
+                } catch (e) {}
+            }, 2200);
+        }
+
+        function trackAnalyticsEvent(category = "general") {
+            if (!appData.analytics) {
+                appData.analytics = {
+                    pageViews: 0,
+                    totalClicks: 0,
+                    orderCtaClicks: 0,
+                    rulerClicks: 0,
+                    trackingClicks: 0,
+                    submittedOrders: 0
+                };
+            }
+            if (category === "pageView") {
+                appData.analytics.pageViews = (Number(appData.analytics.pageViews) || 0) + 1;
+            } else {
+                appData.analytics.totalClicks = (Number(appData.analytics.totalClicks) || 0) + 1;
+                if (category === "orderCta") {
+                    appData.analytics.orderCtaClicks = (Number(appData.analytics.orderCtaClicks) || 0) + 1;
+                } else if (category === "ruler") {
+                    appData.analytics.rulerClicks = (Number(appData.analytics.rulerClicks) || 0) + 1;
+                } else if (category === "tracking") {
+                    appData.analytics.trackingClicks = (Number(appData.analytics.trackingClicks) || 0) + 1;
+                } else if (category === "orderSubmit") {
+                    appData.analytics.submittedOrders = (Number(appData.analytics.submittedOrders) || 0) + 1;
+                }
+            }
+            if (!document.getElementById("adminDashboardModal")?.classList.contains("hidden")) {
+                renderAdminClickStats();
+            }
+            scheduleAnalyticsFlush();
+        }
+
+        function renderAdminClickStats() {
+            const a = appData.analytics || {};
+            const setStat = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = String(Number(val) || 0);
+            };
+            setStat("statPageViews", a.pageViews);
+            setStat("statTotalClicks", a.totalClicks);
+            setStat("statOrderCtaClicks", a.orderCtaClicks);
+            setStat("statRulerClicks", a.rulerClicks);
+            setStat("statTrackingClicks", a.trackingClicks);
+            setStat("statSubmittedOrders", a.submittedOrders);
+        }
+
+        async function resetClickStats() {
+            appData.analytics = {
+                pageViews: 0,
+                totalClicks: 0,
+                orderCtaClicks: 0,
+                rulerClicks: 0,
+                trackingClicks: 0,
+                submittedOrders: 0
+            };
+            renderAdminClickStats();
+            try {
+                await pushToCloud(appData);
+                showToast("Počítadlo prokliků a návštěvnosti bylo vynulováno.");
+            } catch (e) {
+                showToast("Počítadlo bylo vynulováno lokálně.");
+            }
+        }
+
+        function setupClickTrackingListeners() {
+            document.addEventListener("click", (e) => {
+                if (e.target.closest("#secretAdminCorner") || e.target.closest("#adminLoginModal") || e.target.closest("#adminDashboardModal")) {
+                    return;
+                }
+                const interactive = e.target.closest("a, button, label, input[type='checkbox'], input[type='radio']");
+                if (!interactive) return;
+
+                let category = "general";
+                const href = interactive.getAttribute("href") || "";
+                if (href === "#rezervace" || interactive.closest("#slotsGrid") || interactive.closest("#rezervace")) {
+                    category = "orderCta";
+                } else if (interactive.closest("#pravitko-nahled")) {
+                    category = "ruler";
+                } else if (interactive.closest("#sledovani") || interactive.closest("#overeni-karty")) {
+                    category = "tracking";
+                }
+                trackAnalyticsEvent(category);
             });
         }
 
@@ -2021,6 +2156,7 @@
                 };
 
                 appData.incomingOrders.unshift(newOrder);
+                trackAnalyticsEvent("orderSubmit");
                 await pushToCloud(appData);
 
                 document.getElementById("generatedRefCode").textContent = refCode;
@@ -2275,6 +2411,7 @@
             document.getElementById("adminWinnerHasBookmark").checked = !!appData.winner.hasBookmark;
 
             renderAdminIncomingOrdersList();
+            renderAdminClickStats();
             renderAdminSlotsList();
             renderAdminRulerOrdersList();
             renderAdminMultiPrintRecipients();
@@ -3268,7 +3405,10 @@
         renderPoll();
         renderFaqAccordion();
         updatePricingUI();
-        syncFromCloud(false);
+        setupClickTrackingListeners();
+        syncFromCloud(false).then(() => {
+            trackAnalyticsEvent("pageView");
+        });
     </script>
 </body>
 </html>
